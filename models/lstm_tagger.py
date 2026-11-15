@@ -1,5 +1,7 @@
 # First Candidate Model - Bidirectional LSTM tagger
 
+import random
+
 import numpy as np
 import pandas as pd
 import torch
@@ -116,41 +118,24 @@ class BiLSTMTagger(Model):
         return optimal, best_score, best_score_std, table
 
     @staticmethod
-    def tune(dataset: pd.DataFrame, epochs: int, fraction: float, folds: list,
+    def tune(dataset: pd.DataFrame, epochs: int, fraction: float, folds: list, n_samples: int,
             learning_rates: list[float], embedding_dims: list[int], hidden_dims: list[float], dropout_ps: list[float], lstm_layers: list[int]):
 
         # Tune in stages for compute efficiency rather than grid -> learning rate, then dropout, then layers and dims
         # Tune on F1 portion of the score to account for long-tail distributions
 
         print(f"Model Log: Hyperparameter tuning started (fraction {fraction}, on {epochs} epochs)")
-        all_table = {}
 
-        # 1. Tune learning rate
-        optimal_lr, best_lr_f1, best_lr_std, table = BiLSTMTagger._tune_param(dataset, [{"learning_rate": x} for x in learning_rates], epochs, fraction, folds)
-        print(f"Model Log: Found best learning rate of {optimal_lr} with score {best_lr_f1} and standard deviation {best_lr_std}")
-        all_table["learning_rate"] = table
-
-        # 2. Tune dropout percentage
-        optimal_dropout, best_dropout_f1, best_dropout_std, table = BiLSTMTagger._tune_param(dataset, [{"dropout_p": x} for x in dropout_ps], epochs, fraction, folds)
-        print(f"Model Log: Found best dropout probability of {optimal_dropout} with score {best_dropout_f1} and standard deviation {best_dropout_std}")
-        all_table["dropout_p"] = table
-
-        # 3. Tune embedding dimensions
-        optimal_embedding, best_emb_f1, best_emb_std, table = BiLSTMTagger._tune_param(dataset, [{"embedding_dim": x} for x in embedding_dims], epochs, fraction, folds)
-        print(f"Model Log: Found best embedding dimension of {optimal_embedding} with score {best_emb_f1} and standard deviation {best_emb_std}")
-        all_table["embedding_dim"] = table
-
-        # 4. Tune hidden dimensions and LSTM layers grid
-        lstm_grid = [{"hidden_dim": hidden, "lstm_layers": layers} for hidden in hidden_dims for layers in lstm_layers]
-        optimal_lstm, best_lstm_f1, best_lstm_std, table = BiLSTMTagger._tune_param(dataset, lstm_grid, epochs, fraction, folds)
-        print(f"Model Log: Found best LSTM params of {optimal_lstm} with score {best_lstm_f1} and standard deviation {best_lstm_std}")
-        all_table["lstm"] = table
-
-        return {"learning_rate": (optimal_lr, best_lr_f1, best_lr_std),
-                "dropout_p": (optimal_dropout, best_dropout_f1, best_dropout_std),
-                "embedding_dim": (optimal_embedding, best_emb_f1, best_emb_std),
-                "lstm_params": (optimal_lstm, best_lstm_f1, best_lstm_std),
-                "case_table": all_table}
+        grid = [{"learning_rate": lr, "embedding_dim": emb, "hidden_dim": hidden, "dropout_p": dropout, "lstm_layers": layers}
+                for lr in learning_rates
+                for emb in embedding_dims
+                for hidden in hidden_dims
+                for dropout in dropout_ps
+                for layers in lstm_layers]
+        random_sample = random.sample(grid, n_samples)
+        optimal, best_f1, best_std, table = BiLSTMTagger._tune_param(dataset, random_sample, epochs, fraction, folds)
+        print(f"Model Log: Random Grid Search found optimal params: {optimal} (score {best_f1}, standard deviation {best_std})")
+        return {"params": optimal, "case_table": table}
 
 
 class BiLSTM(nn.Module):
