@@ -22,6 +22,8 @@ class Transformer(nn.Module):
         super().__init__()
         # word embeddings and positional encoding
         self.embedding = nn.Embedding(num_terms, embedding_dim)
+        # Initialise embeddings to normal distribution as per Vaswani et al.'s implementation (2017)
+        nn.init.normal_(self.embedding.weight, std=embedding_dim ** (-0.5))
         self.positional = self._get_positional_encoding(embedding_dim)
         self.embedding_norm = nn.LayerNorm(embedding_dim)
         # transformer encoder block sequence and outputs
@@ -36,7 +38,8 @@ class Transformer(nn.Module):
         pad_mask = torch.arange(seq_len, device=x.device).unsqueeze(0) >= lengths.to(x.device).unsqueeze(-1)
         pad_mask = pad_mask.view(batch, 1, 1, seq_len)
         # 2. embed the input IDs
-        embedded = self.positional(self.embedding(x))
+        embedding_dim = self.embedding.embedding_dim
+        embedded = self.positional(self.embedding(x) * (embedding_dim ** 0.5)) # scale embeddings by sqrt(embedding_dim) (Vaswani et al., 2017)
         # 3. pre-transformer block layer norm and dropout
         embedded = self.dropout(self.embedding_norm(embedded))
         # 4. go through transformer blocks sequentially
@@ -52,7 +55,7 @@ class Transformer(nn.Module):
             _, seq_len, _ = x.shape # shape should be (batch, seq_len, embedding_dim)
             # Using sinusoid positional encoding as per Vaswani et al. (2017)
             pos = torch.arange(seq_len, device=x.device, dtype=torch.float32).unsqueeze(1)
-            div = 10000.0 ** (torch.arange(0, embedding_dim, 2, device=x.device, dtype=torch.float32) * 2 / embedding_dim)
+            div = 10000.0 ** (torch.arange(0, embedding_dim, 2, device=x.device, dtype=torch.float32) / embedding_dim)
             x[..., 0::2] = x[..., 0::2] + torch.sin(pos / div)
             x[..., 1::2] = x[..., 1::2] + torch.cos(pos / div)
             return x
