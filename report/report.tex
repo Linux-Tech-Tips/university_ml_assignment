@@ -1,0 +1,317 @@
+% ============================================================================
+% CT4101 Machine Learning - Portfolio Project Report
+% Build with: ./compile.sh
+% Limit (project brief): max. 3,000 words
+% ============================================================================
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Document details (edit here) -------------------------------------
+\newcommand{\reporttitle}{Analysis of sequence-processing Machine Learning techniques applied to a context-aware natural language classification problem.}
+\newcommand{\reportauthor}{Martin Klacer}
+\newcommand{\studentid}{23707591}
+\newcommand{\modulename}{CT4101 Machine Learning}
+\newcommand{\institution}{University of Galway}
+\newcommand{\repourl}{https://github.com/Linux-Tech-Tips/university_ml_assignment}
+\newcommand{\reportdate}{\today}
+
+% ---------- Encoding, language, fonts ----------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[british]{babel}
+\usepackage{csquotes}              % \enquote{...}
+\usepackage{microtype}
+\usepackage{linguex}
+
+% ---------- Page layout ------------------------------------------------------
+\usepackage[margin=2.5cm,headheight=14pt]{geometry}
+\usepackage{parskip}               % space between paragraphs instead of indent
+\usepackage{enumitem}
+\setlist{nosep}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\modulename}
+\fancyhead[R]{\small\reportauthor}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---------- Colours and headings ---------------------------------------------
+\usepackage{xcolor}
+\definecolor{accent}{HTML}{1F4E79}
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{accent}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{accent}}{\thesubsubsection}{0.6em}{}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+
+% ---------- Figures and tables -----------------------------------------------
+\usepackage{graphicx}
+\graphicspath{{figures/}}          % images go in report/figures/
+\usepackage{float}                 % [H] placement
+\usepackage{placeins}              % \FloatBarrier
+\usepackage{booktabs}              % \toprule, \midrule, \bottomrule
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{subcaption}
+
+% ---------- Maths ------------------------------------------------------------
+\usepackage{amsmath,amssymb}
+
+% ---------- Code listings ----------------------------------------------------
+\usepackage{listings}
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{accent}\bfseries,
+    commentstyle=\color{gray}\itshape,
+    stringstyle=\color{teal},
+    showstringspaces=false,
+    breaklines=true,
+    frame=single,
+    rulecolor=\color{lightgray},
+    captionpos=b
+}
+
+% ---------- Citations: \citet{key} = Name (Year), \citep{key} = (Name, Year) --
+\usepackage[round,authoryear]{natbib}
+\renewcommand{\bibsection}{}       % heading is set manually below
+
+% ---------- Links (keep last) ------------------------------------------------
+\usepackage{hyperref}              % use \autoref{...} for references
+\hypersetup{
+    pdftitle={\reporttitle},
+    pdfauthor={\reportauthor},
+    colorlinks=true,
+    linkcolor=accent,
+    citecolor=accent,
+    urlcolor=accent
+}
+
+% ---------- Snippets to copy -------------------------------------------------
+% \begin{figure}[htbp]
+%     \centering
+%     \includegraphics[width=0.8\textwidth]{filename}
+%     \caption{...}
+%     \label{fig:name}
+% \end{figure}
+%
+% \begin{table}[htbp]
+%     \centering
+%     \caption{...}
+%     \label{tab:name}
+%     \begin{tabular}{lrr}
+%         \toprule
+%         Model & Accuracy & Macro-F1 \\
+%         \midrule
+%         ...   & ...      & ...      \\
+%         \bottomrule
+%     \end{tabular}
+% \end{table}
+
+\begin{document}
+
+% ---------- Title block ------------------------------------------------------
+\hypersetup{pageanchor=false}      % avoids duplicate page 1 anchor
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    {\large\institution\par}
+    \vspace{0.3cm}
+    {\large\modulename\par}
+    \vspace{1.2cm}
+    {\color{accent}\rule{\textwidth}{1pt}\par}
+    \vspace{0.6cm}
+    {\LARGE\bfseries\color{accent}\reporttitle\par}
+    \vspace{0.5cm}
+    {\color{accent}\rule{\textwidth}{1pt}\par}
+    \vspace{1.2cm}
+    {\large\reportauthor\par}
+    \vspace{0.2cm}
+    {\studentid\par}
+    \vspace{0.6cm}
+    {\reportdate\par}
+    \vspace{0.6cm}
+    {\small\url{\repourl}\par}
+    \vfill
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\tableofcontents
+\clearpage
+
+% ---------- Main content -----------------------------------------------------
+
+% [Rubric: Problem and data understanding, 3 marks - sections 1 and 2]
+\section{Introduction}
+
+\subsection{Problem}
+% TODO: state the focused question (POS tagging as multi-class classification), target variable and input features.
+
+One of the common problems used to demonstrate the importance of context in linguistics is part-of-speech (POS) tagging,
+i.e. processing a sentence and deciding which part of speech each word is.
+
+While some words are fairly clear-cut, such as the word \emph{a} almost always being an indefinite article, 
+many others require understanding surrounding context to predict accurately.
+
+Take, for example, the sentence \ref{ex:well}.
+
+\ex. \label{ex:well} \emph{Well}, he did \emph{well} to block off that \emph{well}.
+
+Here, the word \emph{well} constitutes three different parts of speech.
+
+To apply machine learning techniques to the problem, we can reframe it as a multi-class classification task.
+Given a sequence of words that forms a sentence, we can ask which class (i.e. which POS tag) each word belongs to.
+
+We can then understand the POS tag for a given word to be our target variable, and both the word itself and the surrounding sequence to be the input features.
+
+
+\subsection{Motivation}
+% TODO: why context-aware tagging matters, what the models are expected to show (max. one short paragraph).
+
+POS tagging plays a crucial role in reducing ambiguity, for example in speech-to-text understanding, text-to-speech generation or text summarisation.
+The reason to use ML techniques is that they allow the computer to build a learned understanding of context and inter-word relationships.
+
+The models should be able to distinguish words that are commonly ambiguous much better than a context-free baseline approach.
+The report aims to understand which of the two selected models performs better at this scale and how their performance differs.
+
+
+\section{Dataset}
+
+The dataset used is the Brown University Standard Corpus of Present-Day American English, also known simply as the Brown Corpus.
+
+While many corpora of tagged English natural language exist, the Brown Corpus was chosen for multiple reasons.
+Notably, this includes clear data ownership and provenance, as the dataset was composed by researchers at Brown University
+with the permission of each sample's respective copyright holders (Francis and Kučera, 1979).
+
+Being reasonably small, easily accessible as well as under a singular license makes the dataset perfect for a university project such as this.
+
+\subsection{Source}
+% TODO: Brown Corpus, how it is obtained (Kaggle), licence (ICAME, non-commercial academic use), citation, context.
+
+The Brown Corpus is obtained from Kaggle using the Python \texttt{kagglehub} package.
+Code used to load the dataset can be found in the \path{dataset/dataset_loader.py} module, provided in the repository.
+
+The corpus is distributed by the International Computer Archive of Modern and Medieval English (ICAME) and permits non-commercial academic use.
+
+\subsection{Audit}
+% TODO: shape, variables, missing values, duplicates (removed globally before the split), genres (strata), tag distribution
+% (104 tags in train, 102 in test), outliers; 1-2 figures.
+
+As per Francis and Kučera (1979), the dataset contains approximately 500 samples of American English prose, each with over 2000 words, with a total of about 1 million words.
+
+Each sequence falls into one of 15 unique genres, each with a corresponding label.
+The distribution of samples per label is uneven, as shown in figure \ref{TBD}.
+
+% TODO Figure from dataset audit notebook - label distribution
+
+Since the genre may affect word usage and consequently the POS tag distribution, dataset splitting should be conducted in a stratified manner,
+considering each label as an individual stratum.
+
+A comprehensive audit (available in \path{dataset/dataset_audit.ipynb}) shows the dataset contains $57,340$ total sentences and $189$ unique raw POS tags,
+of which $28$ appear only once while the most frequent tag \emph{nn} appears over $168,000$ times, resulting in a heavy-tailed dataset which is expected for natural language.
+The figure \ref{TBD} shows the target variable distribution.
+
+% TODO Figure from dataset audit notebook - target variable dist
+
+The dataset contains no missing values, as each word is adequately annotated with its POS tag, but does contain some duplicates.
+
+\subsection{Data Limitations}
+% TODO: tokenisation issues found in the Kaggle version, long-tailed tags, age and genre coverage of the corpus.
+
+Notable dataset limitations include the fact that the corpus is only built on American English and consists of language used in 1961.
+This may lead to some tags not being predicted as we might expect today, and may impact usability on modern text.
+
+It's important to note that both training and evaluation will be done on different chunks of the same dataset, meaning this won't appear as an issue in this report,
+however, it would be important to keep in mind if the models were used elsewhere.
+
+The Kaggle-provided content is also limited by some tokenisation issues, meaning an own tokenisation approach will be needed.
+
+
+% [Rubric: Data preparation and methodology, 4 marks]
+\section{Methodology}
+
+\subsection{Preprocessing}
+% TODO: own tokenisation from raw_text, tag modifier removal, compound tag handling, and why. - probably move duplicates removal here also
+
+
+
+\subsection{Evaluation Design}
+% TODO: sentence-level 80:20 train/test split stratified by genre, 5-fold CV on the train part, test set used once per model
+% only after tuning (final scores are the mean of 3 seeds), sentence-level split as a limitation (all documents in both sets).
+
+\subsection{Leakage and Reproducibility}
+% TODO: how leakage is avoided (global dedup, split before preprocessing, vocabulary built from train data without the
+% validation fold), pinned dataset version, seeds and deterministic GPU settings, what is not reproducible (CPU vs. GPU results differ).
+
+\subsection{Metrics}
+% TODO: accuracy and macro-F1, definitions, why both are needed for a long-tailed target.
+
+% [Rubric: Modelling and comparison, 4 marks]
+\section{Models}
+
+\subsection{Baseline}
+% TODO: majority-class tagger, handling of unseen words, why it is a suitable baseline.
+
+\subsection{BiLSTM}
+% TODO: architecture, loss/optimiser (AdamW, warmup, gradient clipping, early stopping on macro-F1), why chosen, final settings.
+
+\subsection{Transformer}
+% TODO: encoder-only architecture, own attention implementation, embedding init and scaling and sinusoidal positional
+% encoding (Vaswani et al., 2017), why chosen, final settings.
+
+\subsection{Tuning}
+% TODO: staged random search after successive halving (Jamieson and Talwalkar, 2016) - 60 configs on fold 0, 12 on folds 1-2,
+% 3 on all 5 folds with more epochs and data each stage, search spaces, final epochs as median best epoch, chosen settings,
+% time (~2.8h vs. ~19h before), fairness of the comparison (same budget, seeds and training loop for both models).
+
+% [Rubric: Evaluation and critical analysis, 5 marks]
+\section{Results}
+
+\subsection{Model Comparison}
+% TODO: results table for all 3 models, final-stage CV mean and std plus test mean and std over 3 seeds, interpretation.
+
+\subsection{Per-tag Performance}
+% TODO: per-tag F1 figures (most/least frequent tags, averaged over seeds), where the models differ.
+
+\subsection{Error Analysis}
+% TODO: zero-score and weak tags (very low test support for some, e.g. cd$, rn, nps$), effect of tag frequency,
+% example misclassifications, likely causes.
+
+% [Rubric: Responsible ML and limitations, 2 marks]
+\section{Responsible ML and Limitations}
+
+\subsection{Intended Use and Risks}
+% TODO: intended/unsuitable uses, privacy, fairness, misuse, corpus bias (genre, period, American English).
+
+\subsection{Interpretability}
+% TODO: how explainable each model's predictions are (lookup baseline vs. neural models).
+
+\subsection{Limitations}
+% TODO: compute/time limits, partial search, early stages on half the data with few epochs (most stage 1 runs best at the last
+% epoch), BiLSTM hitting the 15-epoch cap, Transformer LR near the bottom of the search range, scores of best epochs slightly
+% optimistic, sentence-level split, unseen words, generalisation beyond the corpus.
+
+\section{Conclusion}
+% TODO: answer the question from section 1, best model with evidence, next steps.
+
+% ---------- Unnumbered end matter --------------------------------------------
+
+\section*{Assistance Declaration}
+\addcontentsline{toc}{section}{Assistance Declaration}
+% TODO: external code, collaboration, generative AI and coding-assistant use across the whole project
+% (including this template and the Claude Code help with reproducibility, tuning and the transformer review).
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+% TODO: cite the dataset, sources and any external code; uncomment the block and add one \bibitem per source.
+% Format: \bibitem[Author(Year)]{key}, used in the text as \citet{key} or \citep{key}
+%
+% \begin{thebibliography}{99}
+%     \bibitem[Author and Author(2026)]{key}
+%     Author, A. and Author, B. (2026) \emph{Title}. Publisher. Available at: \url{...} (accessed ...).
+% \end{thebibliography}
+
+\end{document}
