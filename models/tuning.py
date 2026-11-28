@@ -119,16 +119,20 @@ def tune(tagger_class, dataset: pd.DataFrame, space: dict, stages: list[Stage] =
 def evaluate_final(tagger_class, dataset: pd.DataFrame, params: dict, epochs: int, seeds: list[int]) -> dict:
     """Trains on the whole train set and scores on the test set once per seed, reporting the mean (never the best seed).
     Only to be run once everything about the models is decided."""
-    accuracies, f1s, models = [], [], []
+    accuracies, f1s, tag_scores, models = [], [], [], []
     for seed in seeds:
         model = tagger_class(dataset, seed=seed, **params)
         model.fit(dataset, epochs, verbose=False)
         metrics = Metrics(model, dataset)
         accuracies.append(metrics.get_test_accuracy(quiet=True)[0])
-        f1s.append(metrics.get_test_macro_f1(quiet=True)[0])
+        f1, scores = metrics.get_test_macro_f1(quiet=True)
+        f1s.append(f1)
+        tag_scores.append(scores)
         models.append(model)
         print(f"Final Log: seed {seed} - accuracy {accuracies[-1]:.4f}, macro-F1 {f1s[-1]:.4f}")
-    summary = {"accuracy": _mean_std(accuracies), "macro_f1": _mean_std(f1s)}
+    summary = {"accuracy": _mean_std(accuracies), "macro_f1": _mean_std(f1s),
+               # per-tag F1 averaged over seeds (same tags for every seed, as they come from the test set)
+               "tag_scores": {tag: statistics.mean(x[tag] for x in tag_scores) for tag in tag_scores[0]}}
     print(f"Final Log: accuracy {summary['accuracy'][0]:.4f} (std {summary['accuracy'][1]:.4f}), "
           f"macro-F1 {summary['macro_f1'][0]:.4f} (std {summary['macro_f1'][1]:.4f})")
     return summary | {"models": models}
