@@ -45,7 +45,7 @@ class MajorityTagger(Model):
             majority_tag = max(state[word], key=state[word].get)
             self.tags[word] = majority_tag
         # assign most common tag vased on processed tags dict
-        self.most_common = max(set(self.tags.values()), key=list(self.tags.values()).count)
+        self.most_common = max(sorted(set(self.tags.values())), key=list(self.tags.values()).count) # sorted for a consistent tie-break
 
     def _train_step(self, text: list, tags: list, state: dict):
         if len(text) != len(tags):

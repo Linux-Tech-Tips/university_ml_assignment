@@ -7,5 +7,5 @@ def load_dataset_df(kaggle_path: str, csv_file: str):
 
 def load_brown_corpus_df():
     """Loads the Brown Corpus CSV as a Pandas Dataframe"""
-    return load_dataset_df("nltkdata/brown-corpus", "brown.csv")
+    return load_dataset_df("nltkdata/brown-corpus/versions/3", "brown.csv")
 

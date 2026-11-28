@@ -1,0 +1,1607 @@
+[
+  [
+    {
+      "params": {
+        "learning_rate": 0.006941091547186157,
+        "dropout_p": 0.1,
+        "weight_decay": 0.01,
+        "batch_size": 128,
+        "num_blocks": 4,
+        "embedding_dim": 128,
+        "num_heads": 4,
+        "ff_dim": 128
+      },
+      "macro_f1": 0.8512248591755187,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9079890856018783,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        5
+      ],
+      "error": null,
+      "seconds": 23.092271089553833
+    },
+    {
+      "params": {
+        "learning_rate": 0.0032229835639192195,
+        "dropout_p": 0.2,
+        "weight_decay": 0.01,
+        "batch_size": 64,
+        "num_blocks": 2,
+        "embedding_dim": 256,
+        "num_heads": 4,
+        "ff_dim": 256
+      },
+      "macro_f1": 0.8476861204677238,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9088457389428263,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        6
+      ],
+      "error": null,
+      "seconds": 30.08462643623352
+    },
+    {
+      "params": {
+        "learning_rate": 0.0034263834351324386,
+        "dropout_p": 0.3,
+        "weight_decay": 0.01,
+        "batch_size": 128,
+        "num_blocks": 4,
+        "embedding_dim": 256,
+        "num_heads": 2,
+        "ff_dim": 128
+      },
+      "macro_f1": 0.8443527298729916,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9096600884150856,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        5
+      ],
+      "error": null,
+      "seconds": 30.60941219329834
+    },
+    {
+      "params": {
+        "learning_rate": 0.00252861728122467,
+        "dropout_p": 0.2,
+        "weight_decay": 0.01,
+        "batch_size": 64,
+        "num_blocks": 4,
+        "embedding_dim": 256,
+        "num_heads": 4,
+        "ff_dim": 512
+      },
+      "macro_f1": 0.8421081638997987,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9100619751676291,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        4
+      ],
+      "error": null,
+      "seconds": 49.80117988586426
+    },
+    {
+      "params": {
+        "learning_rate": 0.007954964592329306,
+        "dropout_p": 0.1,
+        "weight_decay": 0.0,
+        "batch_size": 128,
+        "num_blocks": 2,
+        "embedding_dim": 128,
+        "num_heads": 2,
+        "ff_dim": 256
+      },
+      "macro_f1": 0.8410896265614191,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9044672885335364,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        5
+      ],
+      "error": null,
+      "seconds": 13.82274603843689
+    },
+    {
+      "params": {
+        "learning_rate": 0.010202015378796196,
+        "dropout_p": 0.1,
+        "weight_decay": 0.0,
+        "batch_size": 64,
+        "num_blocks": 2,
+        "embedding_dim": 256,
+        "num_heads": 2,
+        "ff_dim": 256
+      },
+      "macro_f1": 0.8384420647306471,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9002792055333461,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        5
+      ],
+      "error": null,
+      "seconds": 29.833121299743652
+    },
+    {
+      "params": {
+        "learning_rate": 0.00947082654125145,
+        "dropout_p": 0.3,
+        "weight_decay": 0.01,
+        "batch_size": 128,
+        "num_blocks": 2,
+        "embedding_dim": 128,
+        "num_heads": 4,
+        "ff_dim": 128
+      },
+      "macro_f1": 0.8383883344491463,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9052816380057956,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        5
+      ],
+      "error": null,
+      "seconds": 14.382289409637451
+    },
+    {
+      "params": {
+        "learning_rate": 0.004945893488738895,
+        "dropout_p": 0.3,
+        "weight_decay": 0.0,
+        "batch_size": 64,
+        "num_blocks": 6,
+        "embedding_dim": 64,
+        "num_heads": 2,
+        "ff_dim": 128
+      },
+      "macro_f1": 0.8361067493226736,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9056623728239948,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        5
+      ],
+      "error": null,
+      "seconds": 58.35658860206604
+    },
+    {
+      "params": {
+        "learning_rate": 0.004875932705435307,
+        "dropout_p": 0.4,
+        "weight_decay": 0.01,
+        "batch_size": 128,
+        "num_blocks": 4,
+        "embedding_dim": 256,
+        "num_heads": 2,
+        "ff_dim": 256
+      },
+      "macro_f1": 0.83604251666846,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9034519956850054,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        5
+      ],
+      "error": null,
+      "seconds": 33.46847057342529
+    },
+    {
+      "params": {
+        "learning_rate": 0.0035907465717686976,
+        "dropout_p": 0.4,
+        "weight_decay": 0.0,
+        "batch_size": 64,
+        "num_blocks": 2,
+        "embedding_dim": 256,
+        "num_heads": 2,
+        "ff_dim": 256
+      },
+      "macro_f1": 0.8355234018904161,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9043615288618144,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        5
+      ],
+      "error": null,
+      "seconds": 31.35547947883606
+    },
+    {
+      "params": {
+        "learning_rate": 0.0005325549626542068,
+        "dropout_p": 0.3,
+        "weight_decay": 0.0,
+        "batch_size": 64,
+        "num_blocks": 2,
+        "embedding_dim": 256,
+        "num_heads": 2,
+        "ff_dim": 512
+      },
+      "macro_f1": 0.8329746339270103,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9157835734077882,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        6
+      ],
+      "error": null,
+      "seconds": 32.702614307403564
+    },
+    {
+      "params": {
+        "learning_rate": 0.003102382007611522,
+        "dropout_p": 0.1,
+        "weight_decay": 0.0,
+        "batch_size": 64,
+        "num_blocks": 6,
+        "embedding_dim": 64,
+        "num_heads": 2,
+        "ff_dim": 256
+      },
+      "macro_f1": 0.8327971421423378,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9083063646170443,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        5
+      ],
+      "error": null,
+      "seconds": 50.6839394569397
+    },
+    {
+      "params": {
+        "learning_rate": 0.003790045382319301,
+        "dropout_p": 0.5,
+        "weight_decay": 0.01,
+        "batch_size": 64,
+        "num_blocks": 2,
+        "embedding_dim": 128,
+        "num_heads": 4,
+        "ff_dim": 128
+      },
+      "macro_f1": 0.8320311622477096,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9053873976775176,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        4
+      ],
+      "error": null,
+      "seconds": 26.73155903816223
+    },
+    {
+      "params": {
+        "learning_rate": 0.013349684154883926,
+        "dropout_p": 0.4,
+        "weight_decay": 0.01,
+        "batch_size": 128,
+        "num_blocks": 2,
+        "embedding_dim": 128,
+        "num_heads": 4,
+        "ff_dim": 256
+      },
+      "macro_f1": 0.8318220154789476,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9005118768111344,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        5
+      ],
+      "error": null,
+      "seconds": 14.32203483581543
+    },
+    {
+      "params": {
+        "learning_rate": 0.017639758827437218,
+        "dropout_p": 0.5,
+        "weight_decay": 0.0,
+        "batch_size": 64,
+        "num_blocks": 2,
+        "embedding_dim": 256,
+        "num_heads": 2,
+        "ff_dim": 256
+      },
+      "macro_f1": 0.8311781431740722,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9012098906444994,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        4
+      ],
+      "error": null,
+      "seconds": 31.377797842025757
+    },
+    {
+      "params": {
+        "learning_rate": 0.011902102853125441,
+        "dropout_p": 0.3,
+        "weight_decay": 0.0,
+        "batch_size": 128,
+        "num_blocks": 6,
+        "embedding_dim": 128,
+        "num_heads": 2,
+        "ff_dim": 128
+      },
+      "macro_f1": 0.8311629753553006,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.8991793049474375,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        5
+      ],
+      "error": null,
+      "seconds": 28.670481204986572
+    },
+    {
+      "params": {
+        "learning_rate": 0.010588677417988157,
+        "dropout_p": 0.4,
+        "weight_decay": 0.0,
+        "batch_size": 64,
+        "num_blocks": 6,
+        "embedding_dim": 64,
+        "num_heads": 2,
+        "ff_dim": 128
+      },
+      "macro_f1": 0.8311422000366749,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.905197030268418,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        5
+      ],
+      "error": null,
+      "seconds": 50.44660234451294
+    },
+    {
+      "params": {
+        "learning_rate": 0.010388049547913952,
+        "dropout_p": 0.4,
+        "weight_decay": 0.01,
+        "batch_size": 64,
+        "num_blocks": 4,
+        "embedding_dim": 256,
+        "num_heads": 2,
+        "ff_dim": 128
+      },
+      "macro_f1": 0.8307383153907446,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9081583010766334,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        4
+      ],
+      "error": null,
+      "seconds": 47.15909004211426
+    },
+    {
+      "params": {
+        "learning_rate": 0.007937458773788514,
+        "dropout_p": 0.4,
+        "weight_decay": 0.0,
+        "batch_size": 64,
+        "num_blocks": 6,
+        "embedding_dim": 64,
+        "num_heads": 4,
+        "ff_dim": 128
+      },
+      "macro_f1": 0.8306450365654877,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9049432070562853,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        6
+      ],
+      "error": null,
+      "seconds": 50.83688426017761
+    },
+    {
+      "params": {
+        "learning_rate": 0.00764729456319813,
+        "dropout_p": 0.4,
+        "weight_decay": 0.0,
+        "batch_size": 128,
+        "num_blocks": 2,
+        "embedding_dim": 256,
+        "num_heads": 4,
+        "ff_dim": 128
+      },
+      "macro_f1": 0.8299751654851719,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9033356600461112,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        4
+      ],
+      "error": null,
+      "seconds": 19.604654788970947
+    },
+    {
+      "params": {
+        "learning_rate": 0.001167684506743904,
+        "dropout_p": 0.3,
+        "weight_decay": 0.0,
+        "batch_size": 64,
+        "num_blocks": 4,
+        "embedding_dim": 128,
+        "num_heads": 2,
+        "ff_dim": 256
+      },
+      "macro_f1": 0.8298490635304256,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9073122237028576,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        6
+      ],
+      "error": null,
+      "seconds": 41.58547568321228
+    },
+    {
+      "params": {
+        "learning_rate": 0.01682059447940688,
+        "dropout_p": 0.2,
+        "weight_decay": 0.0,
+        "batch_size": 128,
+        "num_blocks": 2,
+        "embedding_dim": 128,
+        "num_heads": 2,
+        "ff_dim": 256
+      },
+      "macro_f1": 0.829336384611558,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.8983755314423504,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        5
+      ],
+      "error": null,
+      "seconds": 13.67310619354248
+    },
+    {
+      "params": {
+        "learning_rate": 0.01134676616624982,
+        "dropout_p": 0.1,
+        "weight_decay": 0.0,
+        "batch_size": 128,
+        "num_blocks": 6,
+        "embedding_dim": 64,
+        "num_heads": 2,
+        "ff_dim": 512
+      },
+      "macro_f1": 0.8289587047705772,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9049326310891131,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        6
+      ],
+      "error": null,
+      "seconds": 27.771209239959717
+    },
+    {
+      "params": {
+        "learning_rate": 0.010414010278273794,
+        "dropout_p": 0.5,
+        "weight_decay": 0.01,
+        "batch_size": 64,
+        "num_blocks": 4,
+        "embedding_dim": 64,
+        "num_heads": 2,
+        "ff_dim": 512
+      },
+      "macro_f1": 0.8289095636793427,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9036317871269327,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        6
+      ],
+      "error": null,
+      "seconds": 36.51366448402405
+    },
+    {
+      "params": {
+        "learning_rate": 0.004033054630300145,
+        "dropout_p": 0.3,
+        "weight_decay": 0.01,
+        "batch_size": 64,
+        "num_blocks": 6,
+        "embedding_dim": 256,
+        "num_heads": 2,
+        "ff_dim": 512
+      },
+      "macro_f1": 0.8283759393043938,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9052922139729678,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        4
+      ],
+      "error": null,
+      "seconds": 69.51615333557129
+    },
+    {
+      "params": {
+        "learning_rate": 0.012117639017179372,
+        "dropout_p": 0.5,
+        "weight_decay": 0.01,
+        "batch_size": 128,
+        "num_blocks": 2,
+        "embedding_dim": 64,
+        "num_heads": 4,
+        "ff_dim": 256
+      },
+      "macro_f1": 0.8277847479993066,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9032510523087336,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        5
+      ],
+      "error": null,
+      "seconds": 13.593483924865723
+    },
+    {
+      "params": {
+        "learning_rate": 0.019196498774608186,
+        "dropout_p": 0.3,
+        "weight_decay": 0.01,
+        "batch_size": 128,
+        "num_blocks": 6,
+        "embedding_dim": 128,
+        "num_heads": 4,
+        "ff_dim": 128
+      },
+      "macro_f1": 0.8266876775170606,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.8985447469171056,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        6
+      ],
+      "error": null,
+      "seconds": 29.413981437683105
+    },
+    {
+      "params": {
+        "learning_rate": 0.0042379344669368334,
+        "dropout_p": 0.1,
+        "weight_decay": 0.0,
+        "batch_size": 128,
+        "num_blocks": 4,
+        "embedding_dim": 64,
+        "num_heads": 2,
+        "ff_dim": 128
+      },
+      "macro_f1": 0.8266415034806958,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9083698204200774,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        6
+      ],
+      "error": null,
+      "seconds": 21.18202829360962
+    },
+    {
+      "params": {
+        "learning_rate": 0.0015000316442301152,
+        "dropout_p": 0.2,
+        "weight_decay": 0.01,
+        "batch_size": 64,
+        "num_blocks": 4,
+        "embedding_dim": 128,
+        "num_heads": 2,
+        "ff_dim": 512
+      },
+      "macro_f1": 0.8263093379424716,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9057998603972334,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        6
+      ],
+      "error": null,
+      "seconds": 41.207446813583374
+    },
+    {
+      "params": {
+        "learning_rate": 0.007552518314630916,
+        "dropout_p": 0.1,
+        "weight_decay": 0.0,
+        "batch_size": 64,
+        "num_blocks": 4,
+        "embedding_dim": 64,
+        "num_heads": 2,
+        "ff_dim": 512
+      },
+      "macro_f1": 0.8256315567727416,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.899369672356537,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        5
+      ],
+      "error": null,
+      "seconds": 36.90725588798523
+    },
+    {
+      "params": {
+        "learning_rate": 0.005322598463474276,
+        "dropout_p": 0.5,
+        "weight_decay": 0.0,
+        "batch_size": 64,
+        "num_blocks": 6,
+        "embedding_dim": 64,
+        "num_heads": 2,
+        "ff_dim": 128
+      },
+      "macro_f1": 0.825621579805796,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9019607843137255,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        6
+      ],
+      "error": null,
+      "seconds": 50.438151597976685
+    },
+    {
+      "params": {
+        "learning_rate": 0.0004843332931555006,
+        "dropout_p": 0.3,
+        "weight_decay": 0.0,
+        "batch_size": 64,
+        "num_blocks": 2,
+        "embedding_dim": 256,
+        "num_heads": 2,
+        "ff_dim": 128
+      },
+      "macro_f1": 0.8247910208924693,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9149480720011846,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        6
+      ],
+      "error": null,
+      "seconds": 30.93231964111328
+    },
+    {
+      "params": {
+        "learning_rate": 0.0007373108847252696,
+        "dropout_p": 0.3,
+        "weight_decay": 0.0,
+        "batch_size": 128,
+        "num_blocks": 6,
+        "embedding_dim": 256,
+        "num_heads": 4,
+        "ff_dim": 128
+      },
+      "macro_f1": 0.8237711974983278,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9087717071726209,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        6
+      ],
+      "error": null,
+      "seconds": 45.32149600982666
+    },
+    {
+      "params": {
+        "learning_rate": 0.009096263740319207,
+        "dropout_p": 0.1,
+        "weight_decay": 0.01,
+        "batch_size": 128,
+        "num_blocks": 4,
+        "embedding_dim": 256,
+        "num_heads": 4,
+        "ff_dim": 512
+      },
+      "macro_f1": 0.8210391993066303,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9002051737631407,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        5
+      ],
+      "error": null,
+      "seconds": 38.50594353675842
+    },
+    {
+      "params": {
+        "learning_rate": 0.004183986148933989,
+        "dropout_p": 0.1,
+        "weight_decay": 0.0,
+        "batch_size": 128,
+        "num_blocks": 4,
+        "embedding_dim": 64,
+        "num_heads": 4,
+        "ff_dim": 256
+      },
+      "macro_f1": 0.8199158674412407,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9068680330816253,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        6
+      ],
+      "error": null,
+      "seconds": 20.746569633483887
+    },
+    {
+      "params": {
+        "learning_rate": 0.00039353549004553814,
+        "dropout_p": 0.3,
+        "weight_decay": 0.0,
+        "batch_size": 64,
+        "num_blocks": 4,
+        "embedding_dim": 256,
+        "num_heads": 2,
+        "ff_dim": 512
+      },
+      "macro_f1": 0.8194544055907834,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9140914186602365,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        6
+      ],
+      "error": null,
+      "seconds": 48.877565145492554
+    },
+    {
+      "params": {
+        "learning_rate": 0.01036409625244032,
+        "dropout_p": 0.5,
+        "weight_decay": 0.0,
+        "batch_size": 128,
+        "num_blocks": 4,
+        "embedding_dim": 64,
+        "num_heads": 4,
+        "ff_dim": 256
+      },
+      "macro_f1": 0.8180649727605452,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9049009031875965,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        6
+      ],
+      "error": null,
+      "seconds": 20.329100370407104
+    },
+    {
+      "params": {
+        "learning_rate": 0.0016750630783247062,
+        "dropout_p": 0.5,
+        "weight_decay": 0.01,
+        "batch_size": 128,
+        "num_blocks": 4,
+        "embedding_dim": 128,
+        "num_heads": 2,
+        "ff_dim": 128
+      },
+      "macro_f1": 0.8076079722232268,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9050489667280073,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        6
+      ],
+      "error": null,
+      "seconds": 21.154795169830322
+    },
+    {
+      "params": {
+        "learning_rate": 0.0056141321050388856,
+        "dropout_p": 0.3,
+        "weight_decay": 0.01,
+        "batch_size": 128,
+        "num_blocks": 2,
+        "embedding_dim": 64,
+        "num_heads": 2,
+        "ff_dim": 512
+      },
+      "macro_f1": 0.8065371384234886,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9064555703619096,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        5
+      ],
+      "error": null,
+      "seconds": 13.963968992233276
+    },
+    {
+      "params": {
+        "learning_rate": 0.002306991419509137,
+        "dropout_p": 0.2,
+        "weight_decay": 0.0,
+        "batch_size": 64,
+        "num_blocks": 4,
+        "embedding_dim": 64,
+        "num_heads": 4,
+        "ff_dim": 512
+      },
+      "macro_f1": 0.8063170842238278,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9033462360132835,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        6
+      ],
+      "error": null,
+      "seconds": 40.168678522109985
+    },
+    {
+      "params": {
+        "learning_rate": 0.0007729726884569601,
+        "dropout_p": 0.2,
+        "weight_decay": 0.0,
+        "batch_size": 128,
+        "num_blocks": 2,
+        "embedding_dim": 128,
+        "num_heads": 4,
+        "ff_dim": 128
+      },
+      "macro_f1": 0.8028994119315312,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9050278147936629,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        6
+      ],
+      "error": null,
+      "seconds": 13.874450922012329
+    },
+    {
+      "params": {
+        "learning_rate": 0.00338815015193165,
+        "dropout_p": 0.5,
+        "weight_decay": 0.01,
+        "batch_size": 128,
+        "num_blocks": 6,
+        "embedding_dim": 128,
+        "num_heads": 2,
+        "ff_dim": 512
+      },
+      "macro_f1": 0.7985599466324413,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9017386890031094,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        6
+      ],
+      "error": null,
+      "seconds": 32.1831636428833
+    },
+    {
+      "params": {
+        "learning_rate": 0.0017600743568036053,
+        "dropout_p": 0.5,
+        "weight_decay": 0.01,
+        "batch_size": 128,
+        "num_blocks": 6,
+        "embedding_dim": 128,
+        "num_heads": 4,
+        "ff_dim": 128
+      },
+      "macro_f1": 0.7945242666742587,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.8996023436343253,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        6
+      ],
+      "error": null,
+      "seconds": 31.094752311706543
+    },
+    {
+      "params": {
+        "learning_rate": 0.0006946982594129558,
+        "dropout_p": 0.2,
+        "weight_decay": 0.0,
+        "batch_size": 128,
+        "num_blocks": 4,
+        "embedding_dim": 128,
+        "num_heads": 4,
+        "ff_dim": 128
+      },
+      "macro_f1": 0.7943517212575631,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9076189267508513,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        6
+      ],
+      "error": null,
+      "seconds": 21.718931436538696
+    },
+    {
+      "params": {
+        "learning_rate": 0.0036937963533495103,
+        "dropout_p": 0.5,
+        "weight_decay": 0.01,
+        "batch_size": 128,
+        "num_blocks": 6,
+        "embedding_dim": 64,
+        "num_heads": 2,
+        "ff_dim": 256
+      },
+      "macro_f1": 0.7898110459821044,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9024578547708187,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        6
+      ],
+      "error": null,
+      "seconds": 27.551016092300415
+    },
+    {
+      "params": {
+        "learning_rate": 0.000996857266617512,
+        "dropout_p": 0.3,
+        "weight_decay": 0.0,
+        "batch_size": 64,
+        "num_blocks": 2,
+        "embedding_dim": 64,
+        "num_heads": 4,
+        "ff_dim": 256
+      },
+      "macro_f1": 0.7894874722335978,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.906952640819003,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        6
+      ],
+      "error": null,
+      "seconds": 22.857820987701416
+    },
+    {
+      "params": {
+        "learning_rate": 0.00043489332856238503,
+        "dropout_p": 0.1,
+        "weight_decay": 0.0,
+        "batch_size": 64,
+        "num_blocks": 2,
+        "embedding_dim": 128,
+        "num_heads": 4,
+        "ff_dim": 256
+      },
+      "macro_f1": 0.7856696298666727,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9047951435158745,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        6
+      ],
+      "error": null,
+      "seconds": 24.694835901260376
+    },
+    {
+      "params": {
+        "learning_rate": 0.002785661544760411,
+        "dropout_p": 0.4,
+        "weight_decay": 0.0,
+        "batch_size": 128,
+        "num_blocks": 6,
+        "embedding_dim": 64,
+        "num_heads": 4,
+        "ff_dim": 256
+      },
+      "macro_f1": 0.7822561624641162,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9084332762231107,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        6
+      ],
+      "error": null,
+      "seconds": 27.862515211105347
+    },
+    {
+      "params": {
+        "learning_rate": 0.0007318449212854769,
+        "dropout_p": 0.1,
+        "weight_decay": 0.0,
+        "batch_size": 64,
+        "num_blocks": 2,
+        "embedding_dim": 64,
+        "num_heads": 2,
+        "ff_dim": 256
+      },
+      "macro_f1": 0.7767694414295765,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9076823825538846,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        6
+      ],
+      "error": null,
+      "seconds": 22.69419813156128
+    },
+    {
+      "params": {
+        "learning_rate": 0.0006516940583491667,
+        "dropout_p": 0.4,
+        "weight_decay": 0.0,
+        "batch_size": 64,
+        "num_blocks": 4,
+        "embedding_dim": 128,
+        "num_heads": 4,
+        "ff_dim": 512
+      },
+      "macro_f1": 0.7757116096404345,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9004907248767899,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        6
+      ],
+      "error": null,
+      "seconds": 40.06677222251892
+    },
+    {
+      "params": {
+        "learning_rate": 0.0019510587912418779,
+        "dropout_p": 0.4,
+        "weight_decay": 0.01,
+        "batch_size": 128,
+        "num_blocks": 2,
+        "embedding_dim": 64,
+        "num_heads": 4,
+        "ff_dim": 512
+      },
+      "macro_f1": 0.7735944565461295,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9042557691900924,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        6
+      ],
+      "error": null,
+      "seconds": 12.92187762260437
+    },
+    {
+      "params": {
+        "learning_rate": 0.0015346982691063322,
+        "dropout_p": 0.3,
+        "weight_decay": 0.0,
+        "batch_size": 128,
+        "num_blocks": 4,
+        "embedding_dim": 64,
+        "num_heads": 4,
+        "ff_dim": 256
+      },
+      "macro_f1": 0.7690531420815356,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9066142098694926,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        6
+      ],
+      "error": null,
+      "seconds": 20.080414533615112
+    },
+    {
+      "params": {
+        "learning_rate": 0.0006864856600615816,
+        "dropout_p": 0.1,
+        "weight_decay": 0.0,
+        "batch_size": 64,
+        "num_blocks": 6,
+        "embedding_dim": 64,
+        "num_heads": 2,
+        "ff_dim": 128
+      },
+      "macro_f1": 0.7636747712290796,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9032722042430781,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        6
+      ],
+      "error": null,
+      "seconds": 52.206429958343506
+    },
+    {
+      "params": {
+        "learning_rate": 0.0012811729050078108,
+        "dropout_p": 0.2,
+        "weight_decay": 0.01,
+        "batch_size": 128,
+        "num_blocks": 6,
+        "embedding_dim": 64,
+        "num_heads": 4,
+        "ff_dim": 512
+      },
+      "macro_f1": 0.7511609729317037,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.9041605854855427,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        6
+      ],
+      "error": null,
+      "seconds": 29.648831844329834
+    },
+    {
+      "params": {
+        "learning_rate": 0.0003098847555426852,
+        "dropout_p": 0.5,
+        "weight_decay": 0.01,
+        "batch_size": 64,
+        "num_blocks": 2,
+        "embedding_dim": 128,
+        "num_heads": 4,
+        "ff_dim": 256
+      },
+      "macro_f1": 0.7246634052014957,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.8864141125705945,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        6
+      ],
+      "error": null,
+      "seconds": 25.445294618606567
+    },
+    {
+      "params": {
+        "learning_rate": 0.0005437696805755421,
+        "dropout_p": 0.1,
+        "weight_decay": 0.0,
+        "batch_size": 128,
+        "num_blocks": 4,
+        "embedding_dim": 64,
+        "num_heads": 4,
+        "ff_dim": 128
+      },
+      "macro_f1": 0.7171730770320781,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.8936480741163779,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        6
+      ],
+      "error": null,
+      "seconds": 21.61135196685791
+    },
+    {
+      "params": {
+        "learning_rate": 0.0003575820731175389,
+        "dropout_p": 0.5,
+        "weight_decay": 0.0,
+        "batch_size": 128,
+        "num_blocks": 4,
+        "embedding_dim": 128,
+        "num_heads": 2,
+        "ff_dim": 128
+      },
+      "macro_f1": 0.6835114696591749,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.8822471815047486,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        6
+      ],
+      "error": null,
+      "seconds": 22.4158034324646
+    },
+    {
+      "params": {
+        "learning_rate": 0.0003273858917294099,
+        "dropout_p": 0.5,
+        "weight_decay": 0.0,
+        "batch_size": 128,
+        "num_blocks": 4,
+        "embedding_dim": 128,
+        "num_heads": 2,
+        "ff_dim": 512
+      },
+      "macro_f1": 0.6780290459619783,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.8696829325041775,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        6
+      ],
+      "error": null,
+      "seconds": 22.9239284992218
+    },
+    {
+      "params": {
+        "learning_rate": 0.0004549750263108717,
+        "dropout_p": 0.5,
+        "weight_decay": 0.0,
+        "batch_size": 128,
+        "num_blocks": 2,
+        "embedding_dim": 64,
+        "num_heads": 4,
+        "ff_dim": 512
+      },
+      "macro_f1": 0.5930150116472417,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.8508788628720096,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        6
+      ],
+      "error": null,
+      "seconds": 13.993796586990356
+    },
+    {
+      "params": {
+        "learning_rate": 0.00032570677645070634,
+        "dropout_p": 0.4,
+        "weight_decay": 0.01,
+        "batch_size": 128,
+        "num_blocks": 4,
+        "embedding_dim": 64,
+        "num_heads": 2,
+        "ff_dim": 512
+      },
+      "macro_f1": 0.5767138824841644,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.8322334327474248,
+      "accuracy_std": 0.0,
+      "best_epochs": [
+        6
+      ],
+      "error": null,
+      "seconds": 21.712355852127075
+    }
+  ],
+  [
+    {
+      "params": {
+        "learning_rate": 0.0005325549626542068,
+        "dropout_p": 0.3,
+        "weight_decay": 0.0,
+        "batch_size": 64,
+        "num_blocks": 2,
+        "embedding_dim": 256,
+        "num_heads": 2,
+        "ff_dim": 512
+      },
+      "macro_f1": 0.8653421306812954,
+      "macro_f1_std": 0.013453909512311272,
+      "accuracy": 0.9216207192422147,
+      "accuracy_std": 0.004566574158617538,
+      "best_epochs": [
+        9,
+        10
+      ],
+      "error": null,
+      "seconds": 103.48494625091553
+    },
+    {
+      "params": {
+        "learning_rate": 0.006941091547186157,
+        "dropout_p": 0.1,
+        "weight_decay": 0.01,
+        "batch_size": 128,
+        "num_blocks": 4,
+        "embedding_dim": 128,
+        "num_heads": 4,
+        "ff_dim": 128
+      },
+      "macro_f1": 0.8641503925847316,
+      "macro_f1_std": 0.005617928989348722,
+      "accuracy": 0.9071304986236287,
+      "accuracy_std": 0.0020162488602505583,
+      "best_epochs": [
+        8,
+        7
+      ],
+      "error": null,
+      "seconds": 74.23483729362488
+    },
+    {
+      "params": {
+        "learning_rate": 0.0032229835639192195,
+        "dropout_p": 0.2,
+        "weight_decay": 0.01,
+        "batch_size": 64,
+        "num_blocks": 2,
+        "embedding_dim": 256,
+        "num_heads": 4,
+        "ff_dim": 256
+      },
+      "macro_f1": 0.8580770450296,
+      "macro_f1_std": 0.010000005226672036,
+      "accuracy": 0.9091839133008903,
+      "accuracy_std": 0.0007958054032508699,
+      "best_epochs": [
+        4,
+        5
+      ],
+      "error": null,
+      "seconds": 77.41820216178894
+    },
+    {
+      "params": {
+        "learning_rate": 0.00252861728122467,
+        "dropout_p": 0.2,
+        "weight_decay": 0.01,
+        "batch_size": 64,
+        "num_blocks": 4,
+        "embedding_dim": 256,
+        "num_heads": 4,
+        "ff_dim": 512
+      },
+      "macro_f1": 0.857608732249686,
+      "macro_f1_std": 0.010112626851571578,
+      "accuracy": 0.9100365178552953,
+      "accuracy_std": 0.0032527679116524186,
+      "best_epochs": [
+        6,
+        9
+      ],
+      "error": null,
+      "seconds": 160.85761427879333
+    },
+    {
+      "params": {
+        "learning_rate": 0.0034263834351324386,
+        "dropout_p": 0.3,
+        "weight_decay": 0.01,
+        "batch_size": 128,
+        "num_blocks": 4,
+        "embedding_dim": 256,
+        "num_heads": 2,
+        "ff_dim": 128
+      },
+      "macro_f1": 0.8560925140859184,
+      "macro_f1_std": 0.011842842888745111,
+      "accuracy": 0.9089215131940516,
+      "accuracy_std": 0.0020638240436593523,
+      "best_epochs": [
+        7,
+        7
+      ],
+      "error": null,
+      "seconds": 102.43442010879517
+    },
+    {
+      "params": {
+        "learning_rate": 0.004875932705435307,
+        "dropout_p": 0.4,
+        "weight_decay": 0.01,
+        "batch_size": 128,
+        "num_blocks": 4,
+        "embedding_dim": 256,
+        "num_heads": 2,
+        "ff_dim": 256
+      },
+      "macro_f1": 0.8544909493030028,
+      "macro_f1_std": 0.011856638987256769,
+      "accuracy": 0.9044054908158354,
+      "accuracy_std": 0.0001196473575435443,
+      "best_epochs": [
+        8,
+        7
+      ],
+      "error": null,
+      "seconds": 109.74378275871277
+    },
+    {
+      "params": {
+        "learning_rate": 0.007954964592329306,
+        "dropout_p": 0.1,
+        "weight_decay": 0.0,
+        "batch_size": 128,
+        "num_blocks": 2,
+        "embedding_dim": 128,
+        "num_heads": 2,
+        "ff_dim": 256
+      },
+      "macro_f1": 0.8544095587807126,
+      "macro_f1_std": 0.018574249651985657,
+      "accuracy": 0.9082035342814722,
+      "accuracy_std": 0.0022126750765933552,
+      "best_epochs": [
+        3,
+        8
+      ],
+      "error": null,
+      "seconds": 36.56489324569702
+    },
+    {
+      "params": {
+        "learning_rate": 0.00947082654125145,
+        "dropout_p": 0.3,
+        "weight_decay": 0.01,
+        "batch_size": 128,
+        "num_blocks": 2,
+        "embedding_dim": 128,
+        "num_heads": 4,
+        "ff_dim": 128
+      },
+      "macro_f1": 0.8482564951340776,
+      "macro_f1_std": 0.01466846203002586,
+      "accuracy": 0.9039072597403995,
+      "accuracy_std": 0.00080905031771308,
+      "best_epochs": [
+        4,
+        7
+      ],
+      "error": null,
+      "seconds": 39.494948625564575
+    },
+    {
+      "params": {
+        "learning_rate": 0.0035907465717686976,
+        "dropout_p": 0.4,
+        "weight_decay": 0.0,
+        "batch_size": 64,
+        "num_blocks": 2,
+        "embedding_dim": 256,
+        "num_heads": 2,
+        "ff_dim": 256
+      },
+      "macro_f1": 0.8475366067749459,
+      "macro_f1_std": 0.004780722456481733,
+      "accuracy": 0.9082037653554262,
+      "accuracy_std": 0.00012964909333119538,
+      "best_epochs": [
+        4,
+        5
+      ],
+      "error": null,
+      "seconds": 77.9547553062439
+    },
+    {
+      "params": {
+        "learning_rate": 0.003102382007611522,
+        "dropout_p": 0.1,
+        "weight_decay": 0.0,
+        "batch_size": 64,
+        "num_blocks": 6,
+        "embedding_dim": 64,
+        "num_heads": 2,
+        "ff_dim": 256
+      },
+      "macro_f1": 0.8465312240520633,
+      "macro_f1_std": 0.015412942328099987,
+      "accuracy": 0.9078328803062966,
+      "accuracy_std": 0.001611897346070944,
+      "best_epochs": [
+        9,
+        9
+      ],
+      "error": null,
+      "seconds": 168.70560455322266
+    },
+    {
+      "params": {
+        "learning_rate": 0.010202015378796196,
+        "dropout_p": 0.1,
+        "weight_decay": 0.0,
+        "batch_size": 64,
+        "num_blocks": 2,
+        "embedding_dim": 256,
+        "num_heads": 2,
+        "ff_dim": 256
+      },
+      "macro_f1": 0.841911561006973,
+      "macro_f1_std": 0.010630201695121674,
+      "accuracy": 0.906333876494058,
+      "accuracy_std": 0.002713917109438329,
+      "best_epochs": [
+        5,
+        4
+      ],
+      "error": null,
+      "seconds": 74.58724617958069
+    },
+    {
+      "params": {
+        "learning_rate": 0.004945893488738895,
+        "dropout_p": 0.3,
+        "weight_decay": 0.0,
+        "batch_size": 64,
+        "num_blocks": 6,
+        "embedding_dim": 64,
+        "num_heads": 2,
+        "ff_dim": 128
+      },
+      "macro_f1": 0.841277422535285,
+      "macro_f1_std": 0.012424165422267392,
+      "accuracy": 0.9054123065819177,
+      "accuracy_std": 0.0009001115129420081,
+      "best_epochs": [
+        9,
+        8
+      ],
+      "error": null,
+      "seconds": 172.58263516426086
+    }
+  ],
+  [
+    {
+      "params": {
+        "learning_rate": 0.0005325549626542068,
+        "dropout_p": 0.3,
+        "weight_decay": 0.0,
+        "batch_size": 64,
+        "num_blocks": 2,
+        "embedding_dim": 256,
+        "num_heads": 2,
+        "ff_dim": 512
+      },
+      "macro_f1": 0.8843156227688592,
+      "macro_f1_std": 0.003287346650839808,
+      "accuracy": 0.9380138549869113,
+      "accuracy_std": 0.0027430934331355685,
+      "best_epochs": [
+        11,
+        13,
+        9,
+        7,
+        14
+      ],
+      "error": null,
+      "seconds": 745.5402154922485
+    },
+    {
+      "params": {
+        "learning_rate": 0.006941091547186157,
+        "dropout_p": 0.1,
+        "weight_decay": 0.01,
+        "batch_size": 128,
+        "num_blocks": 4,
+        "embedding_dim": 128,
+        "num_heads": 4,
+        "ff_dim": 128
+      },
+      "macro_f1": 0.8629806637809637,
+      "macro_f1_std": 0.002453600833531571,
+      "accuracy": 0.9244692019918531,
+      "accuracy_std": 0.0011818293601985335,
+      "best_epochs": [
+        7,
+        8,
+        6,
+        5,
+        5
+      ],
+      "error": null,
+      "seconds": 340.8859555721283
+    },
+    {
+      "params": {
+        "learning_rate": 0.0032229835639192195,
+        "dropout_p": 0.2,
+        "weight_decay": 0.01,
+        "batch_size": 64,
+        "num_blocks": 2,
+        "embedding_dim": 256,
+        "num_heads": 4,
+        "ff_dim": 256
+      },
+      "macro_f1": 0.8668422911205379,
+      "macro_f1_std": 0.0027341070252043897,
+      "accuracy": 0.9260243981169667,
+      "accuracy_std": 0.0024793256417581337,
+      "best_epochs": [
+        5,
+        9,
+        5,
+        6,
+        4
+      ],
+      "error": null,
+      "seconds": 482.39605593681335
+    }
+  ]
+]

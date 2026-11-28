@@ -8,8 +8,7 @@ import pandas as pd
 class DatasetPipeline:
     """Dataset Pre-processing pipeline with steps and constants derived from the attached dataset audit"""
 
-    _RANDOM_SEED = 20261031
-    RANDOM = Random(_RANDOM_SEED)
+    RANDOM_SEED = 20261031
 
     PROCESSED_COLUMNS = ["raw_text", "label", "subset", "fold_id", "tokenized_text", "tokenized_tags"]
 
@@ -19,8 +18,10 @@ class DatasetPipeline:
     TEST_LABEL = "test"
 
 
-    def __init__(self, dataset: pd.DataFrame):
-        self.original = dataset
+    def __init__(self, dataset: pd.DataFrame, seed: int = RANDOM_SEED):
+        self.random = Random(seed) # per instance, so the split is the same every time
+        # remove repeated texts, so the same sentence can't be in both train and test or in two folds
+        self.original = dataset.drop_duplicates(subset="raw_text", keep="first")
         self.processed = pd.DataFrame(columns=DatasetPipeline.PROCESSED_COLUMNS)
         self._split_dataset()
         self._preprocess_dataset()
@@ -30,16 +31,18 @@ class DatasetPipeline:
 
 
     def _split_dataset(self):
-        for label in set(self.original["label"]):
-            # stratification - do an 80-20 split (+CV) for each label individually (cast to 'set' first removes duplicates)
-            text_list = list(set(self.original[self.original["label"] == label]["raw_text"]))
+        # sorted/dataset order rather than sets, as the order of a set of strings changes between Python processes
+        for label in sorted(self.original["label"].unique()):
+            # stratification - do an 80-20 split (+CV) for each label individually
+            text_list = self.original[self.original["label"] == label]["raw_text"].tolist()
 
             # initial 80:20 train/test split
-            test = DatasetPipeline.RANDOM.sample(text_list, int(0.2 * len(text_list)))
-            train = [x for x in text_list if x not in test]
+            test = self.random.sample(text_list, int(0.2 * len(text_list)))
+            test_set = set(test)
+            train = [x for x in text_list if x not in test_set]
 
             # K-fold CV split into validation folds
-            DatasetPipeline.RANDOM.shuffle(train)
+            self.random.shuffle(train)
             fold_length = math.ceil(len(train) / DatasetPipeline.NUM_FOLDS)
             if len(train) % fold_length == 0 and len(train) // fold_length != DatasetPipeline.NUM_FOLDS:
                 folds = [train[i:(i+fold_length)] for i in range(0, (len(train) - fold_length), fold_length)]
