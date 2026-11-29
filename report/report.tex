@@ -321,17 +321,114 @@ The macro-F1 score weights all tags equally, so comparing it with the accuracy c
 \subsection{Baseline}
 % TODO: majority-class tagger, handling of unseen words, why it is a suitable baseline.
 
+The chosen baseline model is a simple majority-class tagger, meaning it assigns to each token the POS tag it most frequently appears as.
+Unknown words are assigned the most common tag across distinct tokens.
+
+This is suitable as the baseline, as it learns to assign POS tags based on the train set,
+but unlike the 2 candidate models doesn't take context into account.
+
 \subsection{BiLSTM}
 % TODO: architecture, loss/optimiser (AdamW, warmup, gradient clipping, early stopping on macro-F1), why chosen, final settings.
+
+The first of the two candidate models is a bidirectional long short-term memory recurrent neural network, BiLSTM for short,
+implemented as a custom PyTorch \texttt{nn.Module} subclass with an embedding layer, a dropout layer, an LSTM layer and an output projection.
+
+The LSTM layer is the core of the architecture, and relies on PyTorch's \texttt{nn.LSTM}, set to bidirectional
+which allows the network to see both the front and back of the sequence.
+This is necessary for accurate tagging, as later words can influence the context of earlier ones.
+
+The LSTM's internal representation of the sequence is transformed by the output linear layer into logits (unnormalised scores) for each tag.
+
+This model was chosen as it's a strong, established sequence-processing technique, carrying context step-by-step in both directions.
 
 \subsection{Transformer}
 % TODO: encoder-only architecture, own attention implementation, embedding init and scaling and sinusoidal positional
 % encoding (Vaswani et al., 2017), why chosen, final settings.
 
+The second candidate model is an encoder-only transformer, implemented as a PyTorch \texttt{nn.Module} with an embedding layer, positional encoding, dropout, a final output projection
+and fully custom encoder blocks with own multi-headed attention built from linear layers and tensor reshapes.
+
+The attention mechanism works by adding a weighted token value delta to other tokens based on how well their query vectors match the token's key vector,
+allowing a word to attend to words anywhere else in the sequence.
+The multi-headed nature allows different projections to learn different relationships in parallel.
+
+As per Vaswani et al. (2017), multi-head attention can be mathematically described as follows:
+
+\begin{gather*}
+\text{MultiHead}(Q, K, V) = \text{Concat}(\text{head}_1, \dots, \text{head}_h) W^O \\
+\text{where }\text{head}_i = \text{Attention}(QW_i^Q, KW_i^K, VW_i^V) \\
+\text{and }\text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right) V
+\end{gather*}
+
+with $Q = K = V = X$ the input, $W_i^Q$, $W_i^K$ and $W_i^V$ the learned query, key and value projections and $d_k$ the dimension of each head's key vectors.
+The scaling by $\sqrt{d_k}$ stops large dot products from disproportionately impacting the softmax probabilities.
+Padding is masked before the softmax so that tokens never attend to it.
+
+The transformer implementation utilises sinusoidal positional encoding, implemented as proposed by Vaswani et al. (2017):
+
+\begin{gather*}
+PE_{\text{pos}, 2i} = \sin\left(\frac{\text{pos}}{10000^{\frac{2i}{d_{\text{embedding}}}}}\right) \\
+PE_{\text{pos}, 2i + 1} = \cos\left(\frac{\text{pos}}{10000^{\frac{2i}{d_{\text{embedding}}}}}\right)
+\end{gather*}
+
+where $\text{pos}$ is the token's position and $i$ indexes the pair of dimensions $2i$ and $2i + 1$.
+Absolute positional information is injected explicitly as attention itself ignores token order.
+
+Unlike Vaswani's post-norm design, this implementation applies layer normalisation before the sublayers for training stability (Xiong et al., 2020),
+with BERT-style embedding normalisation, a final LayerNorm before the output projection and GELU activations in the feed-forward component (Devlin et al., 2019).
+
+Following Vaswani's reference implementation, the transformer also scales the embeddings by $\sqrt{d_{\text{embedding}}}$ and initialises the embedding weights to
+a normal distribution with standard deviation $1 / \sqrt{d_{\text{embedding}}}$.
+
+This model contrasts the LSTM by not processing the sequence in steps, instead attending to all tokens at once, and was chosen to compare the two approaches.
+
 \subsection{Tuning}
 % TODO: staged random search after successive halving (Jamieson and Talwalkar, 2016) - 60 configs on fold 0, 12 on folds 1-2,
 % 3 on all 5 folds with more epochs and data each stage, search spaces, final epochs as median best epoch, chosen settings,
 % time (~2.8h vs. ~19h before), fairness of the comparison (same budget, seeds and training loop for both models).
+
+Both models share an underlying \texttt{NeuralTagger} base class, which implements supervised training using cross-entropy loss and the AdamW optimiser (Adam with optional weight decay),
+as well as utilising a linear learning rate warmup and gradient clipping for increased stability.
+
+A padding token id is introduced for batched sequence processing, placed after any shorter sequence's last token, and is ignored by the loss function.
+
+The hyperparameter tuning for both neural models uses the shared \path{models/tuning.py} module, which provides shared code for a staged random search in each model's search space.
+During tuning, early stopping is used if the model's macro-F1 score doesn't improve across multiple epochs (configured through the \texttt{PATIENCE} variable) to save time.
+
+The staged random search is based on successive halving (Jamieson and Talwalkar, 2016) to narrow down a few good configurations from a large search space.
+The first stage runs 60 configurations on the first fold, the next tries the best 12 on two folds (both using half the training set),
+the last runs the top 3 on the full set and all folds for more epochs, and in addition to model hyperparameters also reports the median best epoch count.
+Both models get the same stages, randomiser seed and training loop to ensure a fair comparison.
+
+The batched processing, three-stage tuning and random search replace a first-pass implementation, primarily to save time.
+The first-pass implementation took somewhere in the range of 20 hours, while the new variant successfully runs in about 3.
+
+The following table provides a summary of the final tuned hyperparameters:
+
+\begin{table}[htbp]
+    \centering
+    \caption{Tuned hyperparameters}
+    \label{tab:hyperparameters}
+    \begin{tabular}{lrr}
+        \toprule
+        Parameter Name & BiLSTM & Transformer \\
+        \midrule
+        Learning rate & $0.00378$ & $0.000533$ \\
+        Dropout probability & $0.3$ & $0.3$ \\
+        Weight decay & $0.0$ & $0.0$ \\
+        Batch size & $64$ & $64$ \\
+        Embedding dimension & $50$ & $256$ \\
+        Hidden/Feed-forward dimension & $512$ & $512$ \\
+        LSTM layers & $1$ & N/A \\
+        Encoder blocks & N/A & $2$ \\
+        Attention heads & N/A & $2$ \\
+        Epochs & 15 & 11 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Since the tuned weight decay value ended up $0.0$ for both models, the AdamW optimiser essentially becomes the same as Adam.
+
 
 % [Rubric: Evaluation and critical analysis, 5 marks]
 \section{Results}
