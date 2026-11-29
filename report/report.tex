@@ -259,6 +259,7 @@ As per the dataset audit, the preprocessor also splits compound tags (separated 
 to reduce the total number of learned tags to a more manageable amount - a total of $104$ tags in the training set.
 
 \subsection{Evaluation Design}
+\label{sec:evaluation-design}
 % TODO: sentence-level 80:20 train/test split stratified by genre, 5-fold CV on the train part, test set used once per model
 % only after tuning (final scores are the mean of 3 seeds), sentence-level split as a limitation (all documents in both sets).
 
@@ -283,7 +284,7 @@ All model code that deals with randomised values (such as weight initialisation 
 To demonstrate model stability, the final evaluation runs with 3 varied fixed seeds and reports the mean score and standard deviation.
 
 Hyperparameter tuning and final evaluation used an NVIDIA GTX 1650 Ti GPU with CUDA.
-Deterministic behavior across runs is ensured through the \texttt{CUBLAS\_WORKSPACE\_CONFIG} environment variable, as well as PyTorch \texttt{use\_deterministic\_algorithms}
+Deterministic behaviour across runs is ensured through the \texttt{CUBLAS\_WORKSPACE\_CONFIG} environment variable, as well as PyTorch \texttt{use\_deterministic\_algorithms}
 which makes the GPU runs reproducible, though a CPU-only run might differ slightly.
 
 \subsection{Metrics}
@@ -541,7 +542,8 @@ The interpretability of neural language models remains an open question.
 The project was notably limited by lack of computational capacity and time, as tuning took longer than expected.
 
 Other limitations include the LSTM tuning selecting the maximum epoch count and the transformer tuning selecting a learning rate close to the lower bound,
-meaning expanding the search space may lead to different results, as well as the sentence-level dataset split detailed in the evaluation design section.
+meaning expanding the search space may lead to different results.
+Another limitation is the sentence-level dataset split detailed in \autoref{sec:evaluation-design}.
 
 Lastly, the tokenisation approach is a simple word-based split, which means the neural models have no sub-word features, which produces weaker results for previously unseen words.
 
