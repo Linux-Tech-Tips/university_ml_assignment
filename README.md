@@ -114,5 +114,5 @@ Using this dataset is permitted for non-commercial academic use, and the dataset
 This project has used the Claude Sonnet 5.5 and Claude Opus 5.5 LLM models to assist in understanding complex concepts, for code reviews and content review
 as well as to help with LaTeX commands and the report bibliography and to co-author optimisation and reproducibility fixes.
 
-More detail on this is in the Acknowledgements section in the [project report](report/report.pdf).
+More detail on this is in the Assistance Declaration section in the [project report](report/report.pdf).
 
