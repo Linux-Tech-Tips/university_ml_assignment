@@ -1,7 +1,8 @@
 % ============================================================================
 % CT4101 Machine Learning - Portfolio Project Report
 % Build with: ./compile.sh
-% Limit (project brief): max. 3,000 words
+% Report structure/LaTeX commands co-authored by Claude Opus 5.5
+% Report prose/text content remains human-written
 % ============================================================================
 \documentclass[11pt,a4paper]{article}
 
@@ -90,26 +91,6 @@
     urlcolor=accent
 }
 
-% ---------- Snippets to copy -------------------------------------------------
-% \begin{figure}[htbp]
-%     \centering
-%     \includegraphics[width=0.8\textwidth]{filename}
-%     \caption{...}
-%     \label{fig:name}
-% \end{figure}
-%
-% \begin{table}[htbp]
-%     \centering
-%     \caption{...}
-%     \label{tab:name}
-%     \begin{tabular}{lrr}
-%         \toprule
-%         Model & Accuracy & Macro-F1 \\
-%         \midrule
-%         ...   & ...      & ...      \\
-%         \bottomrule
-%     \end{tabular}
-% \end{table}
 
 \begin{document}
 
@@ -148,7 +129,6 @@
 \section{Introduction}
 
 \subsection{Problem}
-% TODO: state the focused question (POS tagging as multi-class classification), target variable and input features.
 
 One of the common problems used to demonstrate the importance of context in linguistics is part-of-speech (POS) tagging,
 i.e. processing a sentence and deciding which part of speech each word is.
@@ -169,7 +149,6 @@ We can then understand the POS tag for a given word to be our target variable, a
 
 
 \subsection{Motivation}
-% TODO: why context-aware tagging matters, what the models are expected to show (max. one short paragraph).
 
 POS tagging plays a crucial role in reducing ambiguity, for example in speech-to-text understanding, text-to-speech generation or text summarisation.
 The reason to use ML techniques is that they allow the computer to build a learned understanding of context and inter-word relationships.
@@ -183,21 +162,18 @@ The report aims to understand which of the two selected models performs better a
 The dataset used is the Brown University Standard Corpus of Present-Day American English, also known simply as the Brown Corpus.
 
 While many corpora of tagged English natural language exist, the Brown Corpus was chosen notably for its clear data ownership and provenance
-(composed with the permission of each sample's copyright holders, Francis and Kučera, 1979) and its comparatively small size and easy access through Kaggle.
+(composed with the permission of each sample's copyright holders, \citealp{francis1979}) and its comparatively small size and easy access through Kaggle.
 
 \subsection{Source}
-% TODO: Brown Corpus, how it is obtained (Kaggle), licence (ICAME, non-commercial academic use), citation, context.
 
-The Brown Corpus is obtained from Kaggle using the Python \texttt{kagglehub} package.
+The Brown Corpus is obtained from Kaggle \citep{kaggle_brown} using the Python \texttt{kagglehub} package.
 Code used to load the dataset can be found in the \path{dataset/dataset_loader.py} module, provided in the repository.
 
 The corpus is distributed by the International Computer Archive of Modern and Medieval English (ICAME) and permits non-commercial academic use.
 
 \subsection{Audit}
-% TODO: shape, variables, missing values, duplicates (removed globally before the split), genres (strata), tag distribution
-% (104 tags in train, 102 in test), outliers; 1-2 figures.
 
-As per Francis and Kučera (1979), the dataset contains approximately 500 samples of American English prose, each with over 2000 words, with a total of about 1 million words.
+As per \citet{francis1979}, the dataset contains approximately 500 samples of American English prose, each with over 2000 words, with a total of about 1 million words.
 
 Each sequence falls into one of 15 unique genres, each with a corresponding label.
 The distribution of samples per label is uneven, as shown in figure \ref{fig:label_distribution}.
@@ -212,8 +188,8 @@ The distribution of samples per label is uneven, as shown in figure \ref{fig:lab
 Since the genre may affect word usage and consequently the POS tag distribution, dataset splitting should be conducted in a stratified manner,
 considering each label as an individual stratum.
 
-A comprehensive audit (available in \path{dataset/dataset_audit.ipynb}) shows the dataset contains $57,340$ total sentences and $189$ unique POS tags after own tokenisation and modifier removal,
-of which $28$ appear only once while the most frequent tag \emph{nn} appears over $168,000$ times, resulting in a heavy-tailed dataset which is expected for natural language.
+A comprehensive audit (available in \path{dataset/dataset_audit.ipynb}) shows the dataset contains $57{,}340$ total sentences and $189$ unique POS tags after own tokenisation and modifier removal,
+of which $28$ appear only once while the most frequent tag \emph{nn} appears over $168{,}000$ times, resulting in a heavy-tailed dataset which is expected for natural language.
 The figure \ref{fig:tag_distribution} shows the target variable distribution.
 
 \begin{figure}[htbp]
@@ -227,7 +203,6 @@ The dataset contains no missing values, as each word is adequately annotated wit
 
 \subsection{Data Limitations}
 \label{sec:data-limitations}
-% TODO: tokenisation issues found in the Kaggle version, long-tailed tags, age and genre coverage of the corpus.
 
 Notable dataset limitations include the fact that the corpus is only built on American English and consists of language used in 1961.
 This may lead to some tags not being predicted as we might expect today, and may impact usability on modern text.
@@ -244,7 +219,6 @@ The Kaggle-provided content is also limited by some tokenisation issues, meaning
 \section{Methodology}
 
 \subsection{Preprocessing}
-% TODO: own tokenisation from raw_text, tag modifier removal, compound tag handling, and why. - probably move duplicates removal here also
 
 All dataset preprocessing can be found within the \texttt{DatasetPipeline} class of the \path{dataset/preprocessor.py} file.
 The preprocessor starts by removing duplicates, then splitting the dataset to prevent leakage through preprocessing.
@@ -260,8 +234,6 @@ to reduce the total number of learned tags to a more manageable amount - a total
 
 \subsection{Evaluation Design}
 \label{sec:evaluation-design}
-% TODO: sentence-level 80:20 train/test split stratified by genre, 5-fold CV on the train part, test set used once per model
-% only after tuning (final scores are the mean of 3 seeds), sentence-level split as a limitation (all documents in both sets).
 
 The project uses an 80/20 train/test dataset split (stratified by genre as outlined above), as well as a 5-fold cross validation design on the train set.
 
@@ -275,8 +247,6 @@ While training is done at the sentence level, the same document may contain rela
 For the purposes of this project it's considered an acknowledged limitation.
 
 \subsection{Reproducibility}
-% TODO: how leakage is avoided (global dedup, split before preprocessing, vocabulary built from train data without the
-% validation fold), pinned dataset version, seeds and deterministic GPU settings, what is not reproducible (CPU vs. GPU results differ). <- changed mainly to reproducibility, leakage mentioned where relevant
 
 For reproducibility, version 3 of the dataset has been pinned in the function downloading the data from Kaggle.
 All model code that deals with randomised values (such as weight initialisation and random splitting) uses fixed seeds to ensure results can be reproduced in a subsequent run.
@@ -288,7 +258,6 @@ Deterministic behaviour across runs is ensured through the \texttt{CUBLAS\_WORKS
 which makes the GPU runs reproducible, though a CPU-only run might differ slightly.
 
 \subsection{Metrics}
-% TODO: accuracy and macro-F1, definitions, why both are needed for a long-tailed target.
 
 The metrics this project's models are evaluated on are accuracy and macro-F1.
 
@@ -315,7 +284,6 @@ The macro-F1 score weights all tags equally, so comparing it with the accuracy c
 \section{Models}
 
 \subsection{Baseline}
-% TODO: majority-class tagger, handling of unseen words, why it is a suitable baseline.
 
 The chosen baseline model is a simple majority-class tagger, meaning it assigns to each token the POS tag it most frequently appears as.
 Unknown words are assigned the most common tag across distinct tokens.
@@ -324,9 +292,8 @@ This is suitable as the baseline, as it learns to assign POS tags based on the t
 but unlike the 2 candidate models doesn't take context into account.
 
 \subsection{BiLSTM}
-% TODO: architecture, loss/optimiser (AdamW, warmup, gradient clipping, early stopping on macro-F1), why chosen, final settings.
 
-The first of the two candidate models is a bidirectional long short-term memory recurrent neural network, BiLSTM for short,
+The first of the two candidate models is a bidirectional long short-term memory recurrent neural network \citep{hochreiter1997,schuster1997}, BiLSTM for short,
 implemented as a custom PyTorch \texttt{nn.Module} subclass with an embedding layer, a dropout layer, an LSTM layer and an output projection.
 
 The LSTM layer is the core of the architecture, and relies on PyTorch's \texttt{nn.LSTM}, set to bidirectional
@@ -338,8 +305,6 @@ The LSTM's internal representation of the sequence is transformed by the output 
 This model was chosen as it's a strong, established sequence-processing technique, carrying context step-by-step in both directions.
 
 \subsection{Transformer}
-% TODO: encoder-only architecture, own attention implementation, embedding init and scaling and sinusoidal positional
-% encoding (Vaswani et al., 2017), why chosen, final settings.
 
 The second candidate model is an encoder-only transformer, implemented as a PyTorch \texttt{nn.Module} with an embedding layer, positional encoding, dropout, a final output projection
 and fully custom encoder blocks with own multi-headed attention built from linear layers and tensor reshapes.
@@ -348,7 +313,7 @@ The attention mechanism works by adding a weighted token value delta to other to
 allowing a word to attend to words anywhere else in the sequence.
 The multi-headed nature allows different projections to learn different relationships in parallel.
 
-As per Vaswani et al. (2017), multi-head attention can be mathematically described as follows:
+As per \citet{vaswani2017}, multi-head attention can be mathematically described as follows:
 
 \begin{gather*}
 \text{MultiHead}(Q, K, V) = \text{Concat}(\text{head}_1, \dots, \text{head}_h) W^O \\
@@ -360,7 +325,7 @@ with $Q = K = V = X$ the input, $W_i^Q$, $W_i^K$ and $W_i^V$ the learned query, 
 The scaling by $\sqrt{d_k}$ stops large dot products from disproportionately impacting the softmax probabilities.
 Padding is masked before the softmax so that tokens never attend to it.
 
-The transformer implementation utilises sinusoidal positional encoding, implemented as proposed by Vaswani et al. (2017):
+The transformer implementation utilises sinusoidal positional encoding, implemented as proposed by \citet{vaswani2017}:
 
 \begin{gather*}
 PE_{\text{pos}, 2i} = \sin\left(\frac{\text{pos}}{10000^{\frac{2i}{d_{\text{embedding}}}}}\right) \\
@@ -370,20 +335,17 @@ PE_{\text{pos}, 2i + 1} = \cos\left(\frac{\text{pos}}{10000^{\frac{2i}{d_{\text{
 where $\text{pos}$ is the token's position and $i$ indexes the pair of dimensions $2i$ and $2i + 1$.
 Absolute positional information is injected explicitly as attention itself ignores token order.
 
-Unlike Vaswani's post-norm design, this implementation applies layer normalisation before the sublayers for training stability (Xiong et al., 2020),
-with BERT-style embedding normalisation, a final LayerNorm before the output projection and GELU activations in the feed-forward component (Devlin et al., 2019).
+Unlike Vaswani's post-norm design, this implementation applies layer normalisation before the sublayers for training stability \citep{xiong2020},
+with BERT-style embedding normalisation, a final LayerNorm before the output projection and GELU activations in the feed-forward component \citep{devlin2019,hendrycks2016}.
 
-Following Vaswani's reference implementation, the transformer also scales the embeddings by $\sqrt{d_{\text{embedding}}}$ and initialises the embedding weights to
+Following Vaswani's reference implementation \citep{vaswani2018}, the transformer also scales the embeddings by $\sqrt{d_{\text{embedding}}}$ and initialises the embedding weights to
 a normal distribution with standard deviation $1 / \sqrt{d_{\text{embedding}}}$.
 
 This model contrasts the LSTM by not processing the sequence in steps, instead attending to all tokens at once, and was chosen to compare the two approaches.
 
 \subsection{Tuning}
-% TODO: staged random search after successive halving (Jamieson and Talwalkar, 2016) - 60 configs on fold 0, 12 on folds 1-2,
-% 3 on all 5 folds with more epochs and data each stage, search spaces, final epochs as median best epoch, chosen settings,
-% time (~2.8h vs. ~19h before), fairness of the comparison (same budget, seeds and training loop for both models).
 
-Both models share an underlying \texttt{NeuralTagger} base class, which implements supervised training using cross-entropy loss and the AdamW optimiser (Adam with optional weight decay),
+Both models share an underlying \texttt{NeuralTagger} base class, which implements supervised training using cross-entropy loss and the AdamW optimiser (Adam with optional weight decay; \citealp{loshchilov2019}),
 as well as utilising a linear learning rate warmup and gradient clipping for increased stability.
 
 A padding token id is introduced for batched sequence processing, placed after any shorter sequence's last token, and is ignored by the loss function.
@@ -391,7 +353,7 @@ A padding token id is introduced for batched sequence processing, placed after a
 The \path{models/tuning.py} module runs a staged random search in each model's search space to tune hyperparameters.
 During tuning, early stopping is used if the model's macro-F1 score doesn't improve across multiple epochs (configured through the \texttt{PATIENCE} variable) to save time.
 
-The staged random search is based on successive halving (Jamieson and Talwalkar, 2016) to narrow down a few good configurations from a large search space.
+The staged random search is based on successive halving \citep{jamieson2016} to narrow down a few good configurations from a large search space.
 The first stage runs 60 configurations on the first fold, the next tries the best 12 on two folds (both using half the training set),
 the last runs the top 3 on the full set and all folds for more epochs, and in addition to model hyperparameters also reports the median best epoch count.
 Both models get the same stages, randomiser seed and training loop to ensure a fair comparison.
@@ -423,11 +385,12 @@ The following table provides a summary of the final tuned hyperparameters:
 Since the tuned weight decay value ended up $0.0$ for both models, the AdamW optimiser essentially becomes the same as Adam.
 
 
+\clearpage
+
 % [Rubric: Evaluation and critical analysis, 5 marks]
 \section{Results}
 
 \subsection{Model Comparison}
-% TODO: results table for all 3 models, final-stage CV mean and std plus test mean and std over 3 seeds, interpretation.
 
 Table \ref{tab:results} summarises the final mean and standard deviation with 3 random seeds on the test set.
 
@@ -450,14 +413,13 @@ The standard deviation values not only back model stability across various rando
 as it outperforms the transformer by about 4-9 times its seed standard deviation.
 This suggests that for the POS tagging task on a dataset the size of the Brown Corpus, the BiLSTM is the better suited model.
 
-As transformer models are typically trained on larger datasets (Devlin et al., 2019), this result may suggest that for optimal performance, a transformer model
+As transformer models are typically trained on larger datasets \citep{devlin2019}, this result may suggest that for optimal performance, a transformer model
 requires a larger dataset than a BiLSTM model.
 
 Both the transformer and BiLSTM models outperform the baseline and also have a macro-F1 score closer to their respective accuracy, consistent with the hypothesis that context-aware models
 are better suited to the heavy-tailed distributions found in natural language datasets.
 
 \subsection{Per-tag Performance}
-% TODO: per-tag F1 figures (most/least frequent tags, averaged over seeds), where the models differ.
 
 Figures \ref{fig:tag_f1_frequent} and \ref{fig:tag_f1_rare} compare how the 3 models perform on the most and least common tags respectively.
 
@@ -475,7 +437,7 @@ Figures \ref{fig:tag_f1_frequent} and \ref{fig:tag_f1_rare} compare how the 3 mo
     \label{fig:tag_f1_rare}
 \end{figure}
 
-In both graphs, we can see that all models perform well on very unambiguous tags, for example a coordinating conjunction (tagged \texttt{cc}, e.g. \emph{and}, Francis and Kučera, 1979),
+In both graphs, we can see that all models perform well on very unambiguous tags, for example a coordinating conjunction (tagged \texttt{cc}, e.g. \emph{and}, \citealp{francis1979}),
 the form \emph{was} of the word \emph{be} (\texttt{bedz}) but also on very rare unambiguous tags such as a possessive adverb (tagged \texttt{rb\$}, the word \emph{else's}).
 
 In figure \ref{fig:tag_f1_frequent}, we can see that on terms often representing multiple parts of speech that require the nuance introduced by context,
@@ -494,8 +456,6 @@ the \emph{wh-} qualifier \emph{how} (\texttt{wql}, distinct from the \emph{wh-} 
 This is consistent with the proposed hypothesis that the candidate models perform better due to context rather than by learning something about the words in isolation.
 
 \subsection{Error Analysis}
-% TODO: zero-score and weak tags (very low test support for some, e.g. cd$, rn, nps$), effect of tag frequency,
-% example misclassifications, likely causes.
 
 The baseline model achieves an F1 score of $0.0$ for 8 tags, while the BiLSTM and transformer fail entirely only on 2 tags.
 This shows that while the transformer's overall score is lower, both candidate models manage to learn more tags than the baseline.
@@ -513,7 +473,6 @@ This also means that the unweighted cross-entropy loss, dominated by frequent ta
 \section{Responsible ML and Limitations}
 
 \subsection{Intended Use and Risks}
-% TODO: intended/unsuitable uses, privacy, fairness, misuse, corpus bias (genre, period, American English).
 
 The intended use for this type of model is tagging words in natural language tasks, such as speech understanding and text summarisation.
 
@@ -525,7 +484,6 @@ Accuracy may also be worse for dialects not included in the data, which raises f
 Some unsuitable uses may thus include modern informal text, non-American English or dialects not represented in the corpus.
 
 \subsection{Interpretability}
-% TODO: how explainable each model's predictions are (lookup baseline vs. neural models).
 
 The baseline model is interpretable, the reason to assign a tag to any known word is train set tag frequency for said word.
 
@@ -535,9 +493,6 @@ Some interpretability could be achieved through inspecting transformer attention
 The interpretability of neural language models remains an open question.
 
 \subsection{Limitations}
-% TODO: compute/time limits, partial search, early stages on half the data with few epochs (most stage 1 runs best at the last
-% epoch), BiLSTM hitting the 15-epoch cap, Transformer LR near the bottom of the search range, scores of best epochs slightly
-% optimistic, sentence-level split, unseen words, generalisation beyond the corpus.
 
 The project was notably limited by lack of computational capacity and time, as tuning took longer than expected.
 
@@ -548,7 +503,6 @@ Another limitation is the sentence-level dataset split detailed in \autoref{sec:
 Lastly, the tokenisation approach is a simple word-based split, which means the neural models have no sub-word features, which produces weaker results for previously unseen words.
 
 \section{Conclusion}
-% TODO: answer the question from section 1, best model with evidence, next steps.
 
 Using the BiLSTM and transformer ML models, this project investigated the multi-class part-of-speech tagging classification problem.
 Given a sequence of words, the models tag each with a corresponding POS tag.
@@ -564,19 +518,106 @@ In addition, similar architectures could be used for more complex classification
 
 % ---------- Unnumbered end matter --------------------------------------------
 
+%TC:ignore
 \section*{Assistance Declaration}
 \addcontentsline{toc}{section}{Assistance Declaration}
-% TODO: external code, collaboration, generative AI and coding-assistant use across the whole project
-% (including this template and the Claude Code help with reproducibility, tuning and the transformer review).
+
+For this project, Anthropic's Claude web interface and Claude Code tool were used primarily in a consulting and reviewer role,
+mainly to aid in understanding and learning the details of the task at hand.
+Claude Code was also used to help optimise the hyperparameter tuning after the hand-written first pass proved too slow,
+as well as to help with reproducibility fixes.
+
+Changes to code authored primarily by Claude Code were added to the repository after a human review in the pull request
+accessible at \url{https://github.com/Linux-Tech-Tips/university\_ml\_assignment/pull/1}.
+
+Additional changes to files in the repository authored by Claude Code include the LaTeX structure and commands of the report, the LaTeX bibliography/sources and citation links
+as well as extracting the figures from the Jupyter notebooks for the report, though prose in the report's sections remains human-authored.
+
+Other use includes mainly reviewing code and report text for correctness, and suggesting areas of the report that could be reduced for brevity.
+
+Claude and Claude Code were used with Anthropic's Sonnet 5.5 and Opus 5.5 large language models.
 
 \section*{References}
 \addcontentsline{toc}{section}{References}
-% TODO: cite the dataset, sources and any external code; uncomment the block and add one \bibitem per source.
-% Format: \bibitem[Author(Year)]{key}, used in the text as \citet{key} or \citep{key}
-%
-% \begin{thebibliography}{99}
-%     \bibitem[Author and Author(2026)]{key}
-%     Author, A. and Author, B. (2026) \emph{Title}. Publisher. Available at: \url{...} (accessed ...).
-% \end{thebibliography}
+\begin{thebibliography}{99}
+
+\bibitem[Devlin et al.(2019)]{devlin2019}
+Devlin, J., Chang, M.-W., Lee, K. and Toutanova, K. (2019) `BERT: Pre-training of deep bidirectional transformers for language understanding',
+\emph{arXiv preprint} arXiv:1810.04805v2.
+Available at: \url{https://arxiv.org/abs/1810.04805}
+
+\bibitem[Francis and Kučera(1979)]{francis1979}
+Francis, W.N. and Kučera, H. (1979) \emph{Brown Corpus Manual}. Revised and amplified edn. Providence, RI: Department of Linguistics, Brown University.
+Available at: \url{https://icame.info/icame_static/manuals/BROWN/INDEX.HTM} (Accessed: 29 November 2026).
+
+\bibitem[Hendrycks and Gimpel(2016)]{hendrycks2016}
+Hendrycks, D. and Gimpel, K. (2016) `Gaussian error linear units (GELUs)', \emph{arXiv preprint} arXiv:1606.08415.
+Available at: \url{https://arxiv.org/abs/1606.08415}
+
+\bibitem[Hochreiter and Schmidhuber(1997)]{hochreiter1997}
+Hochreiter, S. and Schmidhuber, J. (1997) `Long short-term memory', \emph{Neural Computation}, 9(8), pp.~1735--1780.
+
+\bibitem[Jamieson and Talwalkar(2016)]{jamieson2016}
+Jamieson, K. and Talwalkar, A. (2016) `Non-stochastic best arm identification and hyperparameter optimization',
+\emph{Proceedings of the 19th International Conference on Artificial Intelligence and Statistics (AISTATS)}, PMLR 51, pp.~240--248.
+Available at: \url{https://proceedings.mlr.press/v51/jamieson16.html}
+
+\bibitem[Loshchilov and Hutter(2019)]{loshchilov2019}
+Loshchilov, I. and Hutter, F. (2019) `Decoupled weight decay regularization', \emph{International Conference on Learning Representations (ICLR)}.
+Available at: \url{https://openreview.net/forum?id=Bkg6RiCqY7}
+
+\bibitem[NLTK Data(2018)]{kaggle_brown}
+NLTK Data (2018) \emph{Brown Corpus} (Version 3) [Dataset]. Kaggle.
+Available at: \url{https://www.kaggle.com/datasets/nltkdata/brown-corpus} (Accessed: 29 November 2026).
+
+\bibitem[Schuster and Paliwal(1997)]{schuster1997}
+Schuster, M. and Paliwal, K.K. (1997) `Bidirectional recurrent neural networks', \emph{IEEE Transactions on Signal Processing}, 45(11), pp.~2673--2681.
+
+\bibitem[Vaswani et al.(2017)]{vaswani2017}
+Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A.N., Kaiser, Ł. and Polosukhin, I. (2017) `Attention is all you need',
+\emph{arXiv preprint} arXiv:1706.03762.
+Available at: \url{https://arxiv.org/abs/1706.03762}
+
+\bibitem[Vaswani et al.(2018)]{vaswani2018}
+Vaswani, A., Bengio, S., Brevdo, E., Chollet, F., Gomez, A.N., Gouws, S., Jones, L., Kaiser, Ł., Kalchbrenner, N., Parmar, N., Sepassi, R., Shazeer, N. and Uszkoreit, J. (2018)
+`Tensor2Tensor for neural machine translation', \emph{Proceedings of the 13th Conference of the Association for Machine Translation in the Americas (AMTA), Volume 1: Research Track}, pp.~193--199.
+Available at: \url{https://aclanthology.org/W18-1819/}
+
+\bibitem[Xiong et al.(2020)]{xiong2020}
+Xiong, R., Yang, Y., He, D., Zheng, K., Zheng, S., Xing, C., Zhang, H., Lan, Y., Wang, L. and Liu, T.-Y. (2020) `On layer normalization in the Transformer architecture',
+\emph{Proceedings of the 37th International Conference on Machine Learning (ICML)}, PMLR 119, pp.~10524--10533.
+Available at: \url{https://proceedings.mlr.press/v119/xiong20b.html}
+
+\end{thebibliography}
+
+\subsection*{Software Documentation}
+\begin{thebibliography}{99}
+
+\bibitem[PyTorch Contributors(n.d.)]{pytorch_dropout}
+PyTorch Contributors (n.d.) `torch.nn.Dropout', \emph{PyTorch 2.15 documentation}.
+Available at: \url{https://docs.pytorch.org/docs/2.15/generated/torch.nn.Dropout.html} (Accessed: 29 November 2026).
+
+\bibitem[PyTorch Contributors(n.d.)]{pytorch_embedding}
+PyTorch Contributors (n.d.) `torch.nn.Embedding', \emph{PyTorch 2.15 documentation}.
+Available at: \url{https://docs.pytorch.org/docs/2.15/generated/torch.nn.Embedding.html} (Accessed: 29 November 2026).
+
+\bibitem[PyTorch Contributors(n.d.)]{pytorch_linear}
+PyTorch Contributors (n.d.) `torch.nn.Linear', \emph{PyTorch 2.15 documentation}.
+Available at: \url{https://docs.pytorch.org/docs/2.15/generated/torch.nn.Linear.html} (Accessed: 29 November 2026).
+
+\bibitem[PyTorch Contributors(n.d.)]{pytorch_lstm}
+PyTorch Contributors (n.d.) `torch.nn.LSTM', \emph{PyTorch 2.15 documentation}.
+Available at: \url{https://docs.pytorch.org/docs/2.15/generated/torch.nn.LSTM.html} (Accessed: 29 November 2026).
+
+\bibitem[PyTorch Contributors(n.d.)]{pytorch_adam}
+PyTorch Contributors (n.d.) `torch.optim.Adam', \emph{PyTorch 2.15 documentation}.
+Available at: \url{https://docs.pytorch.org/docs/2.15/generated/torch.optim.Adam.html} (Accessed: 29 November 2026).
+
+\bibitem[PyTorch Contributors(n.d.)]{pytorch_adamw}
+PyTorch Contributors (n.d.) `torch.optim.AdamW', \emph{PyTorch 2.15 documentation}.
+Available at: \url{https://docs.pytorch.org/docs/2.15/generated/torch.optim.AdamW.html} (Accessed: 29 November 2026).
+
+\end{thebibliography}
+%TC:endignore
 
 \end{document}
