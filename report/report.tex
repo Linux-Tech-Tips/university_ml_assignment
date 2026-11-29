@@ -215,7 +215,7 @@ The distribution of samples per label is uneven, as shown in figure \ref{fig:lab
 Since the genre may affect word usage and consequently the POS tag distribution, dataset splitting should be conducted in a stratified manner,
 considering each label as an individual stratum.
 
-A comprehensive audit (available in \path{dataset/dataset_audit.ipynb}) shows the dataset contains $57,340$ total sentences and $189$ unique raw POS tags,
+A comprehensive audit (available in \path{dataset/dataset_audit.ipynb}) shows the dataset contains $57,340$ total sentences and $189$ unique POS tags after own tokenisation and modifier removal,
 of which $28$ appear only once while the most frequent tag \emph{nn} appears over $168,000$ times, resulting in a heavy-tailed dataset which is expected for natural language.
 The figure \ref{fig:tag_distribution} shows the target variable distribution.
 
@@ -436,12 +436,85 @@ Since the tuned weight decay value ended up $0.0$ for both models, the AdamW opt
 \subsection{Model Comparison}
 % TODO: results table for all 3 models, final-stage CV mean and std plus test mean and std over 3 seeds, interpretation.
 
+Table \ref{tab:results} summarises the final mean and standard deviation with 3 random seeds on the test set.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Test set results, mean $\pm$ SD over 3 seeds with a deterministic baseline}
+    \label{tab:results}
+    \begin{tabular}{lrr}
+        \toprule
+        Model & Mean accuracy & Mean macro-F1 \\
+        \midrule
+        Baseline & $91.5\%$ & $83.3\%$ \\
+        BiLSTM & $96.4\% \pm 0.21\%$ & $91.2\% \pm 0.58\%$ \\
+        Transformer & $94.5\% \pm 0.13\%$ & $88.9\% \pm 0.54\%$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The standard deviation values not only back model stability across various randomiser seeds, but also show that the BiLSTM's better score can't be attributed to random seed noise,
+as it outperforms the transformer by about 4-9 times its seed standard deviation.
+This suggests that for the POS tagging task on a dataset the size of the Brown Corpus, the BiLSTM is the better suited model.
+
+As transformer models are typically trained on larger datasets (Devlin et al., 2019), this result may suggest that for optimal performance, a transformer model
+requires a larger dataset than a BiLSTM model.
+
+Both the transformer and BiLSTM models outperform the baseline and also have a macro-F1 score closer to their respective accuracy, consistent with the hypothesis that context-aware models
+are better suited to the heavy-tailed distributions found in natural language datasets.
+
 \subsection{Per-tag Performance}
 % TODO: per-tag F1 figures (most/least frequent tags, averaged over seeds), where the models differ.
+
+Figures \ref{fig:tag_f1_frequent} and \ref{fig:tag_f1_rare} compare how the 3 models perform on the most and least common tags respectively.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{tag_f1_frequent}
+    \caption{Per-tag F1 scores, top 25\% most frequent}
+    \label{fig:tag_f1_frequent}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{tag_f1_rare}
+    \caption{Per-tag F1 scores, bottom 25\% least frequent}
+    \label{fig:tag_f1_rare}
+\end{figure}
+
+In both graphs, we can see that all models perform well on very unambiguous tags, for example a coordinating conjunction (tagged \texttt{cc}, e.g. \emph{and}, Francis and Kučera, 1979),
+the form \emph{was} of the word \emph{be} (\texttt{bedz}) but also on very rare unambiguous tags such as a possessive adverb (tagged \texttt{rb\$}, the word \emph{else's}).
+
+In figure \ref{fig:tag_f1_frequent}, we can see that on terms often representing multiple parts of speech that require the nuance introduced by context,
+the baseline model tends to perform worse than the two candidate models.
+For example, the past tense and past participle verbs \texttt{vbn} and \texttt{vbd} often get confused with one another and the same words can be used as adjectives in other contexts
+(e.g. the word \emph{used} can be any of the three).
+
+The infinitive marker \texttt{to} is another example, since the word \emph{to} often has the role of a preposition,
+and the objective pronoun \texttt{ppo} can often be the same word as a possessive pronoun (such as the word \emph{her}).
+
+Since the rarest tags are very infrequent (many with only a few test set occurrences), bars in the bottom 25\% graph may not be as representative of model performance.
+It can, however, be noted that the BiLSTM, and less so the transformer, manage to learn tags that the baseline misses almost entirely,
+such as the past participle \emph{had} (\texttt{hvn}), which is distinct from the past tense \emph{had} (\texttt{hvd}), or
+the \emph{wh-} qualifier \emph{how} (\texttt{wql}, distinct from the \emph{wh-} adverb \emph{how} \texttt{wrb}).
+
+This is consistent with the proposed hypothesis that the candidate models perform better due to context rather than by learning something about the words in isolation.
 
 \subsection{Error Analysis}
 % TODO: zero-score and weak tags (very low test support for some, e.g. cd$, rn, nps$), effect of tag frequency,
 % example misclassifications, likely causes.
+
+The baseline model achieves an F1 score of $0.0$ for 8 tags, while the BiLSTM and transformer fail entirely only on 2 tags.
+This shows that while the transformer's overall score is lower, both candidate models manage to learn more tags than the baseline.
+
+One of the two tags all models fail on is \texttt{nil} which marks words the annotators didn't tag, meaning that zero score reflects the label rather than the models.
+
+Tags that are non-zero but don't perform well on both the BiLSTM and transformer models are the possessive plural proper noun (\texttt{nps\$}) and \texttt{wql},
+in addition the transformer model also struggles to learn the superlative and nominal adverbs (\texttt{rbt}, \texttt{rn}).
+
+Almost all the tags with low F1 scores are found in the bottom 25\% by tag frequency, which likely impacts the models' ability to learn the tags.
+This also means that the unweighted cross-entropy loss, dominated by frequent tags, will likely learn the rare tags less well.
+
 
 % [Rubric: Responsible ML and limitations, 2 marks]
 \section{Responsible ML and Limitations}
@@ -449,16 +522,57 @@ Since the tuned weight decay value ended up $0.0$ for both models, the AdamW opt
 \subsection{Intended Use and Risks}
 % TODO: intended/unsuitable uses, privacy, fairness, misuse, corpus bias (genre, period, American English).
 
+The intended use for this type of model is tagging words in natural language tasks, such as speech understanding and text summarisation.
+
+Privacy is ensured due to the dataset being edited text from 1961, published with the copyright holders' permission and without any personal data.
+
+One notable risk of the project is possible bias in the used dataset due to its age and only consisting of American English, meaning some tags
+may not be assigned accurately or according to modern expectations.
+Accuracy may also be worse for dialects not included in the data, which raises fairness concerns regarding better performance for some users than others.
+
+Some unsuitable uses may thus include modern informal text, non-American English or dialects not represented in the corpus.
+
 \subsection{Interpretability}
 % TODO: how explainable each model's predictions are (lookup baseline vs. neural models).
+
+The baseline model is interpretable, the reason to assign a tag to any known word is train set tag frequency for said word.
+
+The two candidate models are based on neural networks and deep learning, which makes them inherently less interpretable.
+Some interpretability could be achieved through inspecting transformer attention weights to see which words a token attends to.
+
+The interpretability of neural language models remains an open question.
 
 \subsection{Limitations}
 % TODO: compute/time limits, partial search, early stages on half the data with few epochs (most stage 1 runs best at the last
 % epoch), BiLSTM hitting the 15-epoch cap, Transformer LR near the bottom of the search range, scores of best epochs slightly
 % optimistic, sentence-level split, unseen words, generalisation beyond the corpus.
 
+The project was notably limited by lack of computational capacity and time, as tuning took longer than expected.
+
+Other limitations include the LSTM tuning selecting the maximum epoch count and the transformer tuning selecting a learning rate close to the lower bound,
+meaning expanding the search space may lead to different results.
+
+The dataset is split at the sentence level rather than document level, which means most documents have parts in the train set and others in the test set.
+This may slightly inflate the final scores, and for tasks relying heavily on cross-sentence context, this would need to be addressed to prevent leakage.
+
+The tokenisation approach is a simple word-based split, which means the neural models have no sub-word features, which produces weaker results for previously unseen words.
+
+Lastly, the final scores may be skewed by the fact that rare tags only have very few test tokens, which may not capture the full breadth of the model's classification capability.
+
 \section{Conclusion}
 % TODO: answer the question from section 1, best model with evidence, next steps.
+
+Using the BiLSTM and transformer ML models, this project investigated the multi-class part-of-speech tagging classification problem.
+Given a sequence of words, the models tag each with a corresponding POS tag.
+
+Both models outperform the majority-class baseline, with the BiLSTM model coming out on top with a macro-F1 score of $91.2\% \pm 0.58\%$ and
+the transformer second with $88.9\% \pm 0.54\%$.
+The BiLSTM's edge over the transformer is higher than random seed noise, and the per-tag analysis shows that the gains are primarily on ambiguous tags.
+
+The data supports the hypothesis that context-aware models are better at distinguishing ambiguous tags.
+
+Next steps could include a larger hyperparameter search space, a larger dataset, tokenisation with sub-word features or class-weighted loss.
+In addition, similar architectures could be used for more complex classification tasks such as word dependency parsing or language generation tasks.
 
 % ---------- Unnumbered end matter --------------------------------------------
 
