@@ -182,11 +182,8 @@ The report aims to understand which of the two selected models performs better a
 
 The dataset used is the Brown University Standard Corpus of Present-Day American English, also known simply as the Brown Corpus.
 
-While many corpora of tagged English natural language exist, the Brown Corpus was chosen for multiple reasons.
-Notably, this includes clear data ownership and provenance, as the dataset was composed by researchers at Brown University
-with the permission of each sample's respective copyright holders (Francis and Kučera, 1979).
-
-Being reasonably small, easily accessible as well as under a singular license makes the dataset perfect for a university project such as this.
+While many corpora of tagged English natural language exist, the Brown Corpus was chosen notably for its clear data ownership and provenance
+(composed with the permission of each sample's copyright holders, Francis and Kučera, 1979) and its comparatively small size and easy access through Kaggle.
 
 \subsection{Source}
 % TODO: Brown Corpus, how it is obtained (Kaggle), licence (ICAME, non-commercial academic use), citation, context.
@@ -229,6 +226,7 @@ The figure \ref{fig:tag_distribution} shows the target variable distribution.
 The dataset contains no missing values, as each word is adequately annotated with its POS tag, but does contain some duplicates.
 
 \subsection{Data Limitations}
+\label{sec:data-limitations}
 % TODO: tokenisation issues found in the Kaggle version, long-tailed tags, age and genre coverage of the corpus.
 
 Notable dataset limitations include the fact that the corpus is only built on American English and consists of language used in 1961.
@@ -284,12 +282,9 @@ All model code that deals with randomised values (such as weight initialisation 
 
 To demonstrate model stability, the final evaluation runs with 3 varied fixed seeds and reports the mean score and standard deviation.
 
-Reproducibility limitations mainly involve the hardware the project is run on - the hyperparameter tuning and final model training and evaluation
-was executed on an NVIDIA GTX 1650 Ti graphics card with a CUDA-enabled PyTorch installation.
-Due to differences in floating-point calculations, a CPU-only run would most likely result in slightly different numbers.
-
-Deterministic behaviour across multiple runs on the CUDA device is ensured through the \texttt{CUBLAS\_WORKSPACE\_CONFIG} environment variable setting a fixed workspace buffer size,
-as well as by calling the PyTorch \texttt{use\_deterministic\_algorithms} function and setting the PyTorch cuDNN backend to be deterministic.
+Hyperparameter tuning and final evaluation used an NVIDIA GTX 1650 Ti GPU with CUDA.
+Deterministic behavior across runs is ensured through the \texttt{CUBLAS\_WORKSPACE\_CONFIG} environment variable, as well as PyTorch \texttt{use\_deterministic\_algorithms}
+which makes the GPU runs reproducible, though a CPU-only run might differ slightly.
 
 \subsection{Metrics}
 % TODO: accuracy and macro-F1, definitions, why both are needed for a long-tailed target.
@@ -392,16 +387,13 @@ as well as utilising a linear learning rate warmup and gradient clipping for inc
 
 A padding token id is introduced for batched sequence processing, placed after any shorter sequence's last token, and is ignored by the loss function.
 
-The hyperparameter tuning for both neural models uses the shared \path{models/tuning.py} module, which provides shared code for a staged random search in each model's search space.
+The \path{models/tuning.py} module runs a staged random search in each model's search space to tune hyperparameters.
 During tuning, early stopping is used if the model's macro-F1 score doesn't improve across multiple epochs (configured through the \texttt{PATIENCE} variable) to save time.
 
 The staged random search is based on successive halving (Jamieson and Talwalkar, 2016) to narrow down a few good configurations from a large search space.
 The first stage runs 60 configurations on the first fold, the next tries the best 12 on two folds (both using half the training set),
 the last runs the top 3 on the full set and all folds for more epochs, and in addition to model hyperparameters also reports the median best epoch count.
 Both models get the same stages, randomiser seed and training loop to ensure a fair comparison.
-
-The batched processing, three-stage tuning and random search replace a first-pass implementation, primarily to save time.
-The first-pass implementation took somewhere in the range of 20 hours, while the new variant successfully runs in about 3.
 
 The following table provides a summary of the final tuned hyperparameters:
 
@@ -526,8 +518,7 @@ The intended use for this type of model is tagging words in natural language tas
 
 Privacy is ensured due to the dataset being edited text from 1961, published with the copyright holders' permission and without any personal data.
 
-One notable risk of the project is possible bias in the used dataset due to its age and only consisting of American English, meaning some tags
-may not be assigned accurately or according to modern expectations.
+One notable risk of the project is possible bias in the used dataset as mentioned in \autoref{sec:data-limitations}.
 Accuracy may also be worse for dialects not included in the data, which raises fairness concerns regarding better performance for some users than others.
 
 Some unsuitable uses may thus include modern informal text, non-American English or dialects not represented in the corpus.
@@ -550,14 +541,9 @@ The interpretability of neural language models remains an open question.
 The project was notably limited by lack of computational capacity and time, as tuning took longer than expected.
 
 Other limitations include the LSTM tuning selecting the maximum epoch count and the transformer tuning selecting a learning rate close to the lower bound,
-meaning expanding the search space may lead to different results.
+meaning expanding the search space may lead to different results, as well as the sentence-level dataset split detailed in the evaluation design section.
 
-The dataset is split at the sentence level rather than document level, which means most documents have parts in the train set and others in the test set.
-This may slightly inflate the final scores, and for tasks relying heavily on cross-sentence context, this would need to be addressed to prevent leakage.
-
-The tokenisation approach is a simple word-based split, which means the neural models have no sub-word features, which produces weaker results for previously unseen words.
-
-Lastly, the final scores may be skewed by the fact that rare tags only have very few test tokens, which may not capture the full breadth of the model's classification capability.
+Lastly, the tokenisation approach is a simple word-based split, which means the neural models have no sub-word features, which produces weaker results for previously unseen words.
 
 \section{Conclusion}
 % TODO: answer the question from section 1, best model with evidence, next steps.
@@ -572,7 +558,7 @@ The BiLSTM's edge over the transformer is higher than random seed noise, and the
 The data supports the hypothesis that context-aware models are better at distinguishing ambiguous tags.
 
 Next steps could include a larger hyperparameter search space, a larger dataset, tokenisation with sub-word features or class-weighted loss.
-In addition, similar architectures could be used for more complex classification tasks such as word dependency parsing or language generation tasks.
+In addition, similar architectures could be used for more complex classification tasks such as word dependency parsing.
 
 % ---------- Unnumbered end matter --------------------------------------------
 
