@@ -203,18 +203,28 @@ The corpus is distributed by the International Computer Archive of Modern and Me
 As per Francis and Kučera (1979), the dataset contains approximately 500 samples of American English prose, each with over 2000 words, with a total of about 1 million words.
 
 Each sequence falls into one of 15 unique genres, each with a corresponding label.
-The distribution of samples per label is uneven, as shown in figure \ref{TBD}.
+The distribution of samples per label is uneven, as shown in figure \ref{fig:label_distribution}.
 
-% TODO Figure from dataset audit notebook - label distribution
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.6\textwidth]{label_distribution}
+    \caption{Number of sentences per label}
+    \label{fig:label_distribution}
+\end{figure}
 
 Since the genre may affect word usage and consequently the POS tag distribution, dataset splitting should be conducted in a stratified manner,
 considering each label as an individual stratum.
 
 A comprehensive audit (available in \path{dataset/dataset_audit.ipynb}) shows the dataset contains $57,340$ total sentences and $189$ unique raw POS tags,
 of which $28$ appear only once while the most frequent tag \emph{nn} appears over $168,000$ times, resulting in a heavy-tailed dataset which is expected for natural language.
-The figure \ref{TBD} shows the target variable distribution.
+The figure \ref{fig:tag_distribution} shows the target variable distribution.
 
-% TODO Figure from dataset audit notebook - target variable dist
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{tag_distribution}
+    \caption{Target variable distribution}
+    \label{fig:tag_distribution}
+\end{figure}
 
 The dataset contains no missing values, as each word is adequately annotated with its POS tag, but does contain some duplicates.
 
@@ -230,24 +240,80 @@ however, it would be important to keep in mind if the models were used elsewhere
 The Kaggle-provided content is also limited by some tokenisation issues, meaning an own tokenisation approach will be needed.
 
 
+\FloatBarrier % place the dataset figures before the next section
+
 % [Rubric: Data preparation and methodology, 4 marks]
 \section{Methodology}
 
 \subsection{Preprocessing}
 % TODO: own tokenisation from raw_text, tag modifier removal, compound tag handling, and why. - probably move duplicates removal here also
 
+All dataset preprocessing can be found within the \texttt{DatasetPipeline} class of the \path{dataset/preprocessor.py} file.
+The preprocessor starts by removing duplicates, then splitting the dataset to prevent leakage through preprocessing.
 
+Due to the aforementioned Kaggle tokenisation issues, instead of using the provided tokenised columns, the preprocessor tokenises the \texttt{raw\_text} column itself.
+Tokenisation is done by simply splitting words and punctuation marks, already separated by spaces in the dataset.
+The POS tags are separated from the words by splitting on the last slash.
+
+To reduce a larger number of tags, the preprocessor clears prefix and suffix modifiers (\emph{fw-} indicating foreign word,
+\emph{-tl} indicating words in a title etc.), as they're not relevant for the tagging task.
+As per the dataset audit, the preprocessor also splits compound tags (separated with a plus sign) and uses only the primary one
+to reduce the total number of learned tags to a more manageable amount - a total of $104$ tags in the training set.
 
 \subsection{Evaluation Design}
 % TODO: sentence-level 80:20 train/test split stratified by genre, 5-fold CV on the train part, test set used once per model
 % only after tuning (final scores are the mean of 3 seeds), sentence-level split as a limitation (all documents in both sets).
 
-\subsection{Leakage and Reproducibility}
+The project uses an 80/20 train/test dataset split (stratified by genre as outlined above), as well as a 5-fold cross validation design on the train set.
+
+The cross-validation approach is used for hyperparameter tuning.
+For the final evaluation, models are trained on the entire train set and evaluated on the test set (the test set is never used for tuning).
+
+To prevent data leakage, the vocabulary assigning words to token IDs is built from the train set, and excludes the validation fold during cross-validation.
+
+For simplicity, the used dataset split is sentence-level, rather than document-level, meaning content from one document may appear in both the train and test set.
+While training is done at the sentence level, the same document may contain related words across sentences, meaning this may potentially slightly inflate scores.
+For the purposes of this project it's considered an acknowledged limitation.
+
+\subsection{Reproducibility}
 % TODO: how leakage is avoided (global dedup, split before preprocessing, vocabulary built from train data without the
-% validation fold), pinned dataset version, seeds and deterministic GPU settings, what is not reproducible (CPU vs. GPU results differ).
+% validation fold), pinned dataset version, seeds and deterministic GPU settings, what is not reproducible (CPU vs. GPU results differ). <- changed mainly to reproducibility, leakage mentioned where relevant
+
+For reproducibility, version 3 of the dataset has been pinned in the function downloading the data from Kaggle.
+All model code that deals with randomised values (such as weight initialisation and random splitting) uses fixed seeds to ensure results can be reproduced in a subsequent run.
+
+To demonstrate model stability, the final evaluation runs with 3 varied fixed seeds and reports the mean score and standard deviation.
+
+Reproducibility limitations mainly involve the hardware the project is run on - the hyperparameter tuning and final model training and evaluation
+was executed on an NVIDIA GTX 1650 Ti graphics card with a CUDA-enabled PyTorch installation.
+Due to differences in floating-point calculations, a CPU-only run would most likely result in slightly different numbers.
+
+Deterministic behaviour across multiple runs on the CUDA device is ensured through the \texttt{CUBLAS\_WORKSPACE\_CONFIG} environment variable setting a fixed workspace buffer size,
+as well as by calling the PyTorch \texttt{use\_deterministic\_algorithms} function and setting the PyTorch cuDNN backend to be deterministic.
 
 \subsection{Metrics}
 % TODO: accuracy and macro-F1, definitions, why both are needed for a long-tailed target.
+
+The metrics this project's models are evaluated on are accuracy and macro-F1.
+
+The accuracy is defined as the fraction of correctly tagged tokens over all tokens:
+
+\[
+\text{Accuracy} = \frac{\text{Correctly tagged tokens}}{\text{Total tagged tokens}}
+\]
+
+Macro-F1 score is defined as the arithmetic mean of individual F1 scores for each target class:
+
+\[
+\text{Macro-F1} = \frac{1}{|\text{Tag}|} \sum_{t \in \text{Tag}} \frac{2\text{TP}_t}{2\text{TP}_t + \text{FP}_t + \text{FN}_t}
+\]
+
+where $|\text{Tag}|$ represents the number of golden tags in the test set and $\text{TP}_t$, $\text{FP}_t$ and $\text{FN}_t$ indicate the per-tag true positive,
+false positive and false negative counts.
+
+As per the dataset audit, both metrics are needed to properly account for the long-tailed target distribution.
+The macro-F1 score weights all tags equally, so comparing it with the accuracy can reveal how sensitive the model is to outlier classes.
+
 
 % [Rubric: Modelling and comparison, 4 marks]
 \section{Models}
